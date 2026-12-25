@@ -38,6 +38,12 @@ TRANSACTION_PREFIX = ".agentic-sdlc-kit-"
 TRANSACTION_MARKER = "agentic-sdlc-kit-transaction-v1"
 MARKER_FILE = ".transaction-marker"
 RECOVERY_FILE = "recovery.json"
+RETIRED_SKILLS = {
+    "shape-idea": "drill-docs",
+    "save-output": "write-spec",
+    "plan-feature": "plan",
+    "breakdown-tasks": "decompose-tasks",
+}
 
 
 class InstallerError(Exception):
@@ -110,11 +116,11 @@ class AppliedChange:
     def __init__(
         self,
         destination: Path,
-        staged: Path,
+        staged: Optional[Path],
         relative: str,
         original: tuple[bool, Optional[str], Optional[str]],
-        published_kind: str,
-        published_hash: str,
+        published_kind: Optional[str],
+        published_hash: Optional[str],
         backup: Optional[Path] = None,
     ) -> None:
         self.destination = destination
@@ -227,9 +233,9 @@ def load_catalog(kit_root: Path) -> dict[str, Any]:
         raise InstallerError(
             f"Invalid catalog: schema_version must be {CATALOG_SCHEMA_VERSION}"
         )
-    if not isinstance(data["kit_version"], str) or not data["kit_version"].strip():
+    if not isinstance(data["kit_version"], str) or not re.fullmatch(r"[^\s]+", data["kit_version"]):
         raise InstallerError(
-            "Invalid catalog: kit_version must be a non-empty string")
+            "Invalid catalog: kit_version must be a non-empty version token")
 
     groups = data["skill_groups"]
     if not isinstance(groups, dict) or set(groups) != {"core", "utilities", "optional"}:
@@ -759,9 +765,9 @@ def load_manifest(target: Path) -> dict[str, Any]:
         raise InstallerError(
             "Invalid ownership manifest schema_version must be "
             f"{MANIFEST_SCHEMA_VERSION}")
-    if not isinstance(data["kit_version"], str) or not data["kit_version"].strip():
+    if not isinstance(data["kit_version"], str) or not re.fullmatch(r"[^\s]+", data["kit_version"]):
         raise InstallerError(
-            "Invalid ownership manifest kit_version must be a non-empty string")
+            "Invalid ownership manifest kit_version must be a non-empty version token")
     request = data["request"]
     if (not isinstance(request, dict)
             or set(request) != {"profile", "explicit_components"}
@@ -901,6 +907,28 @@ def preflight(
                 )
             )
 
+    # These four retired entrypoints have a single installed successor.
+    # Never remove a non-kit or modified directory, even with --force-skills.
+    catalog_skills = {name for names in catalog["skill_groups"].values() for name in names}
+    for name, successor in sorted(RETIRED_SKILLS.items()):
+        if name in catalog_skills or successor not in selection.skills:
+            continue
+        relative = _component_path("skill", name)
+        dest = _ensure_safe_destination(target, relative)
+        item = prior.get(("skill", name))
+        state = _path_state(dest)
+        if not state[0] and item is None:
+            continue
+        if state[0] and (item is None or item["ownership"] != "managed"
+                         or state[1:] != ("dir", item["sha256"])):
+            raise InstallerError(
+                f"Retired skill {relative} contains unknown or customized content; "
+                "back it up outside .agents/skills and reconcile it with "
+                f"{successor} before retrying. No files changed.")
+        actions.append(Action("skill", name, dest, dest, relative,
+                              "retire" if state[0] else "forget", "dir",
+                              item["sha256"] if item else "", *state))
+
     source_agents = _ensure_safe_source(kit_root, "AGENTS.md")
     if not source_agents.is_file():
         raise InstallerError(
@@ -1002,6 +1030,9 @@ def _manifest_data(
         if action.kind == "global":
             continue
         key = (action.kind, action.name)
+        if action.status in ("retire", "forget"):
+            components.pop(key, None)
+            continue
         if action.status == "keep":
             if action.expected_exists and action.expected_hash is not None:
                 components[key] = {
@@ -1259,7 +1290,7 @@ def apply_transaction(
     failure_injector: FailureInjector = None,
 ) -> None:
     write_actions = [
-        action for action in actions if action.status in ("copy", "replace", "update")
+        action for action in actions if action.status in ("copy", "replace", "update", "retire")
     ]
     if agents.status in ("copy", "update"):
         write_actions.append(agents)
@@ -1289,7 +1320,8 @@ def apply_transaction(
         for action in write_actions:
             if failure_injector:
                 failure_injector("before-stage", action.relative)
-            staged = _stage_action(action, stage_root)
+            retiring = action.status == "retire"
+            staged = None if retiring else _stage_action(action, stage_root)
             changes.append(
                 AppliedChange(
                     action.destination,
@@ -1297,8 +1329,8 @@ def apply_transaction(
                     action.relative,
                     (action.expected_exists,
                      action.expected_kind, action.expected_hash),
-                    action.source_kind,
-                    action.sha256,
+                    None if retiring else action.source_kind,
+                    None if retiring else action.sha256,
                 )
             )
         if manifest_changed:
@@ -1341,9 +1373,10 @@ def apply_transaction(
                 _try_write_recovery(transaction_root, recovery)
                 if failure_injector:
                     failure_injector("after-backup", change.relative)
-            os.replace(str(change.staged), str(change.destination))
+            if change.staged is not None:
+                os.replace(str(change.staged), str(change.destination))
+                recovery["publications"].append(_recovery_record(change, False))
             change.state = "published"
-            recovery["publications"].append(_recovery_record(change, False))
             _try_write_recovery(transaction_root, recovery)
             if failure_injector:
                 failure_injector("after-publish", change.relative)
@@ -1455,6 +1488,16 @@ def main(
             )
         if not _resolve_conflicts(selectable_actions, policy, tty, input_stream, output_stream):
             return 1
+        kept_skills = {action.name for action in actions
+                       if action.kind == "skill" and action.status == "keep"}
+        for action in actions:
+            if (action.status in ("retire", "forget")
+                    and RETIRED_SKILLS[action.name] in kept_skills):
+                successor = RETIRED_SKILLS[action.name]
+                raise InstallerError(
+                    f"Cannot retire {action.relative}: conflicting successor "
+                    f"{successor} would be kept. Back up and reconcile the "
+                    "successor before retrying. No files changed.")
         if catalog_file.status == "keep":
             print("Installation stopped; canonical catalog cannot be kept in conflict.",
                   file=output_stream)

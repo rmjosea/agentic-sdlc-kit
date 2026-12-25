@@ -96,8 +96,8 @@ description: |
   Use when unstructured input (idea, brain dump, doc, transcript, research
   notes) must become a candidate artifact (user-journey, user-story, spec,
   ADR, decision, business-context). Runs an iterative Q&A drill; the draft
-  stays in chat for save-output. Do NOT use if the artifact is already on
-  disk (judge-spec) or for implementation planning (plan-feature).
+  stays in chat for write-spec. Do NOT use if the artifact is already on
+  disk (judge-spec) or for implementation planning (plan).
 ---
 ```
 

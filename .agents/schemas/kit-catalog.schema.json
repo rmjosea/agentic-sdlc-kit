@@ -13,7 +13,7 @@
   ],
   "properties": {
     "schema_version": {"const": 2},
-    "kit_version": {"const": "2.1.0"},
+    "kit_version": {"type": "string", "pattern": "^[^\\s]+$"},
     "skill_groups": {
       "type": "object",
       "additionalProperties": false,

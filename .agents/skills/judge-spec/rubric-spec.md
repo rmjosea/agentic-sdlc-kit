@@ -8,7 +8,7 @@ related:
 # Rubric — `spec`
 
 > [!info] When to load
-> Load when `judge-spec` evaluates a `type: spec` artifact. Dim 14 (Grounding / feasibility) is a non-blocking advisory owned downstream by `plan-feature`.
+> Load when `judge-spec` evaluates a `type: spec` artifact. Dim 14 (Grounding / feasibility) is a non-blocking advisory owned downstream by `plan`.
 
 ## Quality dimensions
 
@@ -27,7 +27,7 @@ related:
 | 11 | **Org-standards alignment** | If touching auth, PII/privacy, AI, security boundaries, persistence/schema, or observability/errors, the relevant organization standard is referenced | Yes — if applicable |
 | 12 | **No HOW leakage** | The spec does NOT prescribe internal technical implementation (HOW belongs in `plan.md`) | Yes |
 | 13 | **Length / split** | Single cohesive spec stays single-file; split only when grouping >=3 independent specs OR >~3000 tokens | Yes — trigger split |
-| 14 | **Grounding & glossary (advisory)** | L1 codebase/context pre-check (any configured context/`vault/` or repo `AGENTS.md`) + domain glossary consistency; flags likely NEW capability, contradiction, or stale downstream plan for `plan-feature` | No — flag (advisory) |
+| 14 | **Grounding & glossary (advisory)** | L1 codebase/context pre-check (any configured context/`vault/` or repo `AGENTS.md`) + domain glossary consistency; flags likely NEW capability, contradiction, or stale downstream plan for `plan` | No — flag (advisory) |
 
 ## Pass / fail
 

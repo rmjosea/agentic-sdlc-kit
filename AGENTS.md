@@ -82,17 +82,17 @@ inventory. Its gates are composable, not a mandatory pipeline. Use the least
 durable process that safely preserves intent, evidence, and recoverability.
 
 ```text
-Definition:     drill-docs -> save-output -> judge-spec (loop)            -> approved artifact
-Implementation: plan-feature -> breakdown-tasks -> implement -> close-spec -> implemented + validated change
+Definition:     drill-docs -> write-spec -> judge-spec (loop)            -> approved artifact
+Implementation: plan -> decompose-tasks -> implement -> close-spec -> implemented + validated change
 ```
 
-- `drill-docs` (or `shape-idea`): extract structure conversationally in chat; write no files.
-- `save-output` (or `write-spec`): materialize a draft to disk with Shape A frontmatter and split past ~3000 tokens.
+- `drill-docs`: extract structure conversationally in chat; write no files.
+- `write-spec`: materialize a draft to disk with Shape A frontmatter and split past ~3000 tokens.
 - `judge-spec`: score and clarify a definition artifact against its `rubric-{type}.md` until explicit `approved` status.
-- `plan-feature` (or `plan`): Explore -> Interrogate -> Plan -> Verify; record `target_repos` and field-level zero-invention companions (`data-model.md`, `api.md`, `event.md`, `test-plan.md`).
-- `breakdown-tasks` (or `decompose-tasks`): turn a reviewed plan into atomic `T01..Tn` tasks grouped by `repo` with impact (`accion`/`analisis`/`verificacion`) and runtime (`[A]`/`[I]`/`[*]`) markers.
+- `plan`: Explore -> Interrogate -> Plan -> Verify; record `target_repos` and field-level zero-invention companions (`data-model.md`, `api.md`, `event.md`, `test-plan.md`).
+- `decompose-tasks`: turn a reviewed plan into atomic `T01..Tn` tasks grouped by `repo` with impact (`accion`/`analisis`/`verificacion`) and runtime (`[A]`/`[I]`/`[*]`) markers.
 - `implement`: cold-start per-task gen-eval loop (test-first red -> minimal code -> green -> audit test diff -> stack juez rubric `rubrics/{stack}.md` -> `APROBADO` commit + `[x]`), plus feature-level regression and AC gate.
-- `review`: independent implementation assessment when required; `close-spec`: Shape A notary closure only after tasks are `[x]` and merged, verifying AC coverage and diff sync. See `.agents/conventions/composition.md` for the distinct classic workflow.
+- `review`: independent implementation assessment when required; `close-spec`: Shape A notary closure only after tasks are `[x]` and merged, verifying AC coverage and diff sync. See `.agents/conventions/composition.md` for versioned artifact compatibility.
 - `create-skill` and `agents-creator`: author or improve portable skills and repository `AGENTS.md` files.
 
 `git-conventions`, `setup`, `ask-kit`, and `contribute` are default utility examples; `estimate-effort` and `domain-model` are optional.
@@ -101,7 +101,7 @@ These examples are not the full installed-capability or profile inventory.
 ### Select the lane by size tier and risk (`.agents/conventions/change-lanes.md`)
 
 - **Lightweight lane (XS / S — Direct path):** use `implement` without durable spec, plan, or task files only when all 5 checks pass: no new interface, no behaviour/AC change, no sensitive surface, no ADR-level dependency, and one focused PR. State `Intent`, `Change`, and `Verification` inline, write the reproduction test first, apply the stack juez rubric over the diff, and use traceable commits (`git-conventions`).
-- **Spec lane (M / L / XL — Standard and Controlled paths):** use `drill-docs -> save-output -> judge-spec` for new or changed product behavior; `plan-feature` for technical design, `target_repos`, and zero-invention companions; and `breakdown-tasks` for repo-grouped tasks. Medium- or high-risk work requires a durable source of accepted intent and an approved plan. Risk overrides apparent size: security, auth, permissions, persistent-data migrations, payments, privacy/PII, AI/eval, destructive effects, or difficult rollback never use the Lightweight/direct path (escape hatch: stop and switch to the Spec lane if discovered mid-change).
+- **Spec lane (M / L / XL — Standard and Controlled paths):** use `drill-docs -> write-spec -> judge-spec` for new or changed product behavior; `plan` for technical design, `target_repos`, and zero-invention companions; and `decompose-tasks` for repo-grouped tasks. Medium- or high-risk work requires a durable source of accepted intent and an approved plan. Risk overrides apparent size: security, auth, permissions, persistent-data migrations, payments, privacy/PII, AI/eval, destructive effects, or difficult rollback never use the Lightweight/direct path (escape hatch: stop and switch to the Spec lane if discovered mid-change).
 
 ## Artifact boundaries
 

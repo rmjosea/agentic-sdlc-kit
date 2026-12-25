@@ -24,7 +24,7 @@ modify production code or reopen settled technical decisions.
 
 Resolve work locations only when finding the approved plan or writing its task
 graph. Reject any `.agents/project.md` as unsupported before writing. If
-`.agents/project.json` is absent, use `.work/`. If it exists, validate it with
+`.agents/project.json` is absent, use the selected Shape A feature directory or classic `.work/`. If it exists, validate it with
 `.agents/skills/setup/assets/project.schema.json` and apply
 `.agents/skills/setup/references/project-config.md`. Stop on any invalid config
 rather than guessing or falling back. Use recognized `roots.work` as
@@ -112,8 +112,17 @@ state is not an atomic claim.
 
 ## Write
 
-Use [assets/tasks.template.md](assets/tasks.template.md) and write
-`<work-root>/<feature>/tasks.md`. If the `evidence` module is active under
+For Shape A, use [assets/tasks.shape-a.template.md](assets/tasks.shape-a.template.md)
+beside the approved plan, one canonical repo-grouped tasks.md with
+`target_repos`, T01 IDs, impact `accion/analisis/verificacion`, runtime
+`[A]/[I]/[*]`, exact AC/NFR tags, Source (§3 and companion) and Verify (§5 or
+test-plan). Quarantine blocked work with owner. Keep tasks atomic (roughly
+300 changed lines / 5 files, unless correctness requires more). Include
+feature E2E and full-app regression tasks when applicable, dependency order,
+bidirectional traceability, and `rubric-tasks.md` review. Closure is a post-merge
+action, not an unchecked task.
+For classic artifacts, use [assets/tasks.template.md](assets/tasks.template.md)
+and its versioned contract at `<work-root>/<feature>/tasks.md`. If the `evidence` module is active under
 `AGENTS.md`, load its `MODULE.md` and link requirement and expected-check
 coverage without making evidence a second source of task state. If `multi-repo`
 is installed and enabled in the recognized configuration, load its `MODULE.md`
@@ -129,7 +138,7 @@ the core template. Preserve the selected topology and capacity once, then give e
 - prospective acceptance evidence, validation commands, and actual result,
   initially `pending`.
 
-Use only `blocked`, `ready`, `in-progress`, `done`, or `stale` as task states.
+For classic graphs use only `blocked`, `ready`, `in-progress`, `done`, or `stale` as task states; Shape A uses the existing checkbox and blocked-section semantics.
 Maintain concise coverage from each source and plan item to task IDs. If accepted
 what or how changes, return upstream, then mark only affected tasks stale;
 unrelated tasks remain valid.

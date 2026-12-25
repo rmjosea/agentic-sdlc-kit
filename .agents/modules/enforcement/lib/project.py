@@ -358,7 +358,7 @@ def _catalog(root: Path, report: Report) -> tuple[dict[str, list[str]], set[str]
         return dependencies, set(), False
     expected_fields = {"schema_version", "kit_version",
                        "skill_groups", "modules", "global_resources", "profiles"}
-    if set(value) != expected_fields or type(value.get("schema_version")) is not int or value.get("schema_version") != 2 or value.get("kit_version") != "2.1.0":
+    if set(value) != expected_fields or type(value.get("schema_version")) is not int or value.get("schema_version") != 2 or not isinstance(value.get("kit_version"), str) or not re.fullmatch(r"[^\s]+", value["kit_version"]):
         report.add("CATALOG_INVALID", ".agents/kit-catalog.json", "",
                    "Catalog root fields and schema metadata must match version 2.")
     global_resources = value.get("global_resources")

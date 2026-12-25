@@ -9,7 +9,7 @@ related:
 # Output splitting
 
 > [!info] When to load
-> Load before saving any generated artifact in `save-output`, `judge-spec`, or `plan-feature`. Prerequisites: `progressive-disclosure.md` and `frontmatter-schema.md`.
+> Load before saving any generated artifact in `write-spec`, `judge-spec`, or `plan`. Prerequisites: `progressive-disclosure.md` and `frontmatter-schema.md`.
 
 ## Rule
 

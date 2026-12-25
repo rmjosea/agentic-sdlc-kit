@@ -8,7 +8,7 @@ related:
 # Rubric — `tasks`
 
 > [!info] When to load
-> Load to gate `breakdown-tasks` output (`tasks.md`). Verifies bidirectional traceability, atomic sizing, and zero-question agent startability.
+> Load to gate `decompose-tasks` output (`tasks.md`). Verifies bidirectional traceability, atomic sizing, and zero-question agent startability.
 
 ## Quality dimensions
 

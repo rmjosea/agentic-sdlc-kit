@@ -61,8 +61,8 @@ A **specification** is any approved `definition` artifact that carries **testabl
 
 The **implementation** skills operate on the specification regardless of its format:
 
-- `plan-feature` plans from any approved specification (`user-journey` / `user-story` / `spec`), contrasts against the live codebase, and records `target_repos`.
-- `breakdown-tasks` breaks down the resulting plan into atomic tasks tagged by `repo`.
+- `plan` plans from any approved specification (`user-journey` / `user-story` / `spec`), contrasts against the live codebase, and records `target_repos`.
+- `decompose-tasks` breaks down the resulting plan into atomic tasks tagged by `repo`.
 - `implement` executes the tasks repo by repo in clean context (on standard Git branches by default; `git worktree` is optional only when running concurrent autonomous agents on the same repository checkout) and owns validation (task + feature juez + 3-ring verification).
 - `close-spec` seals whichever specification drove the work (`status: implemented`), leaving the committed tests in the repository as the permanent regression guard.
 

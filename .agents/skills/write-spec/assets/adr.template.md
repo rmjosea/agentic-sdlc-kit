@@ -5,7 +5,7 @@ updated: YYYY-MM-DD
 ---
 
 <!--
-TEMPLATE — adr (Architecture Decision Record · definition / the WHAT). Written by `save-output`; judged by `judge-spec` against rubric-adr.md.
+TEMPLATE — adr (Architecture Decision Record · definition / the WHAT). Written by `write-spec`; judged by `judge-spec` against rubric-adr.md.
 LANGUAGE: body in Spanish (business tier); frontmatter keys + reserved values (type, status) in English.
 PATH: architecture/adr/adr-{NNNN}-{kebab-slug}.md — {NNNN} 4-digit, zero-padded, sequential.
 Fill every {placeholder} and delete these guidance comments before saving.

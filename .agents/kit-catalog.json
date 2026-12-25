@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "kit_version": "2.1.0",
+  "kit_version": "3.0.0",
   "skill_groups": {
     "core": [
       "drill-docs",
-      "save-output",
+      "write-spec",
       "judge-spec",
-      "plan-feature",
-      "breakdown-tasks",
+      "plan",
+      "decompose-tasks",
       "implement",
       "close-spec"
     ],
@@ -22,11 +22,7 @@
     "optional": [
       "estimate-effort",
       "domain-model",
-      "review",
-      "shape-idea",
-      "write-spec",
-      "plan",
-      "decompose-tasks"
+      "review"
     ]
   },
   "modules": [
@@ -91,10 +87,10 @@
     "default": {
       "skills": [
         "drill-docs",
-        "save-output",
+        "write-spec",
         "judge-spec",
-        "plan-feature",
-        "breakdown-tasks",
+        "plan",
+        "decompose-tasks",
         "implement",
         "close-spec",
         "git-conventions",
@@ -109,10 +105,10 @@
     "full": {
       "skills": [
         "drill-docs",
-        "save-output",
+        "write-spec",
         "judge-spec",
-        "plan-feature",
-        "breakdown-tasks",
+        "plan",
+        "decompose-tasks",
         "implement",
         "close-spec",
         "git-conventions",
@@ -123,11 +119,7 @@
         "contribute",
         "estimate-effort",
         "domain-model",
-        "review",
-        "shape-idea",
-        "write-spec",
-        "plan",
-        "decompose-tasks"
+        "review"
       ],
       "modules": [
         "evidence",

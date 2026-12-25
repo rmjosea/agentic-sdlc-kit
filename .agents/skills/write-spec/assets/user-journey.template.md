@@ -5,7 +5,7 @@ updated: YYYY-MM-DD
 ---
 
 <!--
-TEMPLATE — user-journey (definition / the WHAT). Written by `save-output`; judged by `judge-spec` against rubric-user-journey.md.
+TEMPLATE — user-journey (definition / the WHAT). Written by `write-spec`; judged by `judge-spec` against rubric-user-journey.md.
 LANGUAGE: body in Spanish (business tier); frontmatter keys + reserved values (type, status) in English.
 PATH: journeys/{feature}/{ID}-{NN}-{kebab-slug}.md for a single cohesive journey.
 SPLIT (only when grouping >=3 independent journeys OR > ~3000 tokens, per .agents/conventions/output-splitting.md): journeys/{feature}/{slug}/00-overview.md + NN-*.md.

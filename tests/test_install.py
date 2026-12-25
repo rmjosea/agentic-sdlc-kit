@@ -528,7 +528,7 @@ class RepositoryProfileTests(unittest.TestCase):
         self.assertFalse((ROOT / ".agents" / "README.md").exists())
         for arguments, expected_skills, expected_modules in (
             ((), 13, 0),
-            (("--profile", "full"), 20, 4),
+            (("--profile", "full"), 16, 4),
         ):
             with self.subTest(arguments=arguments):
                 target, manifest = self.install_repository_profile(*arguments)
@@ -557,7 +557,7 @@ class RepositoryProfileTests(unittest.TestCase):
                 self.assertTrue(
                     (skills / "contribute" / "scripts" / "check_contribution.py").is_file())
                 self.assertEqual(
-                    (skills / "domain-model").is_dir(), expected_skills == 20)
+                    (skills / "domain-model").is_dir(), expected_skills == 16)
                 installed_modules = (
                     [path for path in modules.iterdir() if path.is_dir()]
                     if modules.exists()

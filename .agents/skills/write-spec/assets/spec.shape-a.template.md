@@ -5,7 +5,7 @@ updated: YYYY-MM-DD
 ---
 
 <!--
-TEMPLATE — spec (definition / the WHAT). Written by `save-output`; judged by `judge-spec` against rubric-spec.md.
+TEMPLATE — spec (definition / the WHAT). Written by `write-spec`; judged by `judge-spec` against rubric-spec.md.
 LANGUAGE: body in Spanish (business tier); frontmatter keys + reserved values (type, status) in English.
 PATH: features/{NNN}-{feature-slug}/spec.md (single) OR features/{NNN}-{feature-slug}/spec/00-overview.md + NN-*.md when grouping >=3 independent specs OR > ~3000 tokens (.agents/conventions/output-splitting.md).
 RULE: a spec states QUÉ and POR QUÉ — never CÓMO. Technical approach, files and quantified NFRs belong in plan.md (rubric dim 12 — no HOW leakage).

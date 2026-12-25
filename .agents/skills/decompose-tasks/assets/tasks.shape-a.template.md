@@ -9,7 +9,7 @@ target_repos:
 ---
 
 <!--
-TEMPLATE — tasks (implementation / the HOW). Written by `breakdown-tasks`; gated by `rubric-tasks.md`; consumed by `implement`.
+TEMPLATE — tasks (implementation / the HOW). Written by `decompose-tasks`; gated by `rubric-tasks.md`; consumed by `implement`.
 LANGUAGE: body in Spanish (business tier — lives in features/); keep canonical technical terms. Frontmatter keys + reserved values (type, status) in English.
 PATH: features/{NNN}-{feature-slug}/tasks.md — a SINGLE file, tasks grouped by `repo`.
 EACH TASK carries: `repo` tag · impact class (`accion` | `analisis` | `verificacion`) · runtime marker (`[A]` | `[I]` | `[*]`) · `-> AC-n` · `Verify:` lifted from plan §5 / test-plan.md · `Source:` pointer to plan §3 + companion section.

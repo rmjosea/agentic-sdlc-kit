@@ -12,7 +12,7 @@ related:
 > [!info] When to load
 > Load when sizing a request (XS–XL) or deciding whether a task requires the full specification chain vs the lightweight fast path. Prerequisites: `AGENTS.md`.
 
-Not every change deserves the full `SPECIFY -> PLAN -> IMPLEMENT -> CLOSE` chain. Forcing a one-line copy fix or bounded bug-fix through `drill-docs -> save-output -> judge-spec -> plan-feature -> breakdown-tasks -> implement -> close-spec` is process theater. Pick the **smallest lane that safely fits**.
+Not every change deserves the full `SPECIFY -> PLAN -> IMPLEMENT -> CLOSE` chain. Forcing a one-line copy fix or bounded bug-fix through `drill-docs -> write-spec -> judge-spec -> plan -> decompose-tasks -> implement -> close-spec` is process theater. Pick the **smallest lane that safely fits**.
 
 ## Every task has a verifiable "done"
 
@@ -23,13 +23,13 @@ Whatever the lane or task type — code, bug-fix, research, documentation, or ar
 Every change is sized with a **tier** (XS–XL, "tallas") that maps directly onto two lanes:
 
 - **XS / S -> Lightweight lane** (spec-free; the PR is the artifact).
-- **M / L / XL -> Spec lane** (`drill-docs -> save-output -> judge-spec -> plan-feature -> breakdown-tasks -> implement -> close-spec`).
+- **M / L / XL -> Spec lane** (`drill-docs -> write-spec -> judge-spec -> plan -> decompose-tasks -> implement -> close-spec`).
 
 | Tier | Typical change | Lane | Required artifacts + skills | Gates |
 |---|---|---|---|---|
 | **XS** | Copy/i18n, config within policy, comments/docs, lint/format, dependency **patch** bump | **Lightweight** | **The PR is the artifact** (title + one-line rationale). No spec, no plan, no `tasks.md`. | Normal code review + existing checks green |
 | **S** | Small bug-fix, bounded refactor — no interface or AC change | **Lightweight** | PR is the artifact; for a bug-fix, a failing **reproduction test first** (Karpathy #4) + per-stack juez rubric over the diff. **Spec-free.** | Code review + reproduction test green + juez APROBADO |
-| **M** | Single-repo feature / observable functional change | **Spec** | `spec` (`save-output`) + `plan` (`plan-feature`) + `tasks` (`breakdown-tasks`) + PR (`implement`) | `judge-spec` approval + `close-spec` notary + Spec Review |
+| **M** | Single-repo feature / observable functional change | **Spec** | `spec` (`write-spec`) + `plan` (`plan`) + `tasks` (`decompose-tasks`) + PR (`implement`) | `judge-spec` approval + `close-spec` notary + Spec Review |
 | **L** | Multi-repo or complex feature | **Spec** | M artifacts + `plan` with multiple `target_repos`, `tasks` tagged per `repo`, one PR per repo | M gates + Plan Review + repo-by-repo validation owned by `implement` |
 | **XL** | Architectural change, high-risk / AI / regulated feature | **Spec** | L artifacts + ADR / governance record | L gates + org-standards triggers (`loading-recipes.md`) + independent review |
 

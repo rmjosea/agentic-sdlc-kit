@@ -23,10 +23,10 @@ SPEC.loader.exec_module(validator)
 
 CORE_SKILLS = [
     "drill-docs",
-    "save-output",
+    "write-spec",
     "judge-spec",
-    "plan-feature",
-    "breakdown-tasks",
+    "plan",
+    "decompose-tasks",
     "implement",
     "close-spec",
 ]
@@ -42,10 +42,6 @@ OPTIONAL_SKILLS = [
     "estimate-effort",
     "domain-model",
     "review",
-    "shape-idea",
-    "write-spec",
-    "plan",
-    "decompose-tasks",
 ]
 DEFAULT_SKILLS = CORE_SKILLS + UTILITY_SKILLS
 ALL_SKILLS = DEFAULT_SKILLS + OPTIONAL_SKILLS
@@ -318,11 +314,11 @@ class CatalogContractTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         guide = (ROOT / "docs" / "usage-guide.md").read_text(encoding="utf-8")
 
-        self.assertIn("twenty available", readme.lower())
+        self.assertIn("sixteen available", readme.lower())
         self.assertIn("thirteen in the default profile", readme.lower())
         self.assertIn("`domain-model` *(optional)*", readme)
         self.assertIn("--with domain-model", readme)
-        self.assertIn("twenty available skills", guide.lower())
+        self.assertIn("sixteen available skills", guide.lower())
         self.assertIn("default profile installs thirteen", guide.lower())
         self.assertIn("--profile full", guide)
 
@@ -562,7 +558,7 @@ class CatalogContractTests(unittest.TestCase):
         ):
             self.assertIn(heading, skill_text)
         for required_behavior in (
-            "shape-idea",
+            "drill-docs",
             "write-spec",
             "plan",
             "decompose-tasks",
@@ -586,7 +582,7 @@ class CatalogContractTests(unittest.TestCase):
             skill_text,
         )
         for controlled_transition in (
-            "Intent materially ambiguous -> `shape-idea`",
+            "Intent materially ambiguous -> `drill-docs`",
             "Accepted intent that needs durable persistence -> `write-spec`",
             "Durable intent without an approved plan -> `plan`",
             "Approved plan with multiple outcomes or handoff -> `decompose-tasks`",
@@ -906,7 +902,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name) / "source"
         self.root.mkdir()
-        for name in ("README.md", "AGENTS.md", "LICENSE"):
+        for name in ("README.md", "AGENTS.md", "LICENSE", "CHANGELOG.md"):
             shutil.copy2(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "docs", self.root / "docs")
         shutil.copytree(ROOT / "tests", self.root / "tests")
@@ -957,8 +953,8 @@ class DocumentationConsistencyTests(unittest.TestCase):
 
     def test_profile_member_addition_and_removal_are_rejected(self) -> None:
         default_row = (
-            "| default | `drill-docs`, `save-output`, `judge-spec`, `plan-feature`, "
-            "`breakdown-tasks`, `implement`, `close-spec`, `git-conventions`, "
+            "| default | `drill-docs`, `write-spec`, `judge-spec`, `plan`, "
+            "`decompose-tasks`, `implement`, `close-spec`, `git-conventions`, "
             "`create-skill`, `agents-creator`, `setup`, `ask-kit`, "
             "`contribute` | none |"
         )
@@ -1693,7 +1689,7 @@ class ProvenanceContractTests(unittest.TestCase):
         self.assertIn("not product or decision authority", contract)
 
         skills = ROOT / ".agents" / "skills"
-        shape = (skills / "shape-idea" /
+        shape = (skills / "drill-docs" /
                  "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("contradiction", shape.lower())
         self.assertIn("Authoritative inputs", shape)
@@ -2853,13 +2849,13 @@ class CatalogValidationTests(unittest.TestCase):
                     any(expected in error for error in self.validate()))
 
     def test_duplicate_components_are_rejected(self) -> None:
-        self.fixture.data["skill_groups"]["utilities"].append("shape-idea")
+        self.fixture.data["skill_groups"]["utilities"].append("drill-docs")
         self.fixture.write_catalog()
 
         errors = self.validate()
 
         self.assertTrue(
-            any("duplicate skill component 'shape-idea'" in error for error in errors))
+            any("duplicate skill component 'drill-docs'" in error for error in errors))
 
     def test_default_profile_rejects_every_optional_skill(self) -> None:
         self.fixture.data["profiles"]["default"]["skills"].append(
@@ -3126,10 +3122,10 @@ class SOAHarnessEvolutionTests(unittest.TestCase):
         skills_dir = ROOT / ".agents" / "skills"
         for name in (
             "drill-docs",
-            "save-output",
+            "write-spec",
             "judge-spec",
-            "plan-feature",
-            "breakdown-tasks",
+            "plan",
+            "decompose-tasks",
             "implement",
             "close-spec",
             "git-conventions",
@@ -3194,7 +3190,7 @@ class SOAHarnessEvolutionTests(unittest.TestCase):
             self.assertIn(flag, runtimes)
 
         plan_skill = (
-            ROOT / ".agents" / "skills" / "plan-feature" / "SKILL.md"
+            ROOT / ".agents" / "skills" / "plan" / "SKILL.md"
         ).read_text(encoding="utf-8")
         for ring in ("Ring 1", "Ring 2", "Ring 3", "Search-First"):
             self.assertIn(ring, plan_skill)

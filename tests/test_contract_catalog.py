@@ -584,7 +584,7 @@ class IntentIndexAndCompatibilityTests(unittest.TestCase):
         active_catalog = json.loads(
             (AGENTS / "kit-catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(active_catalog["schema_version"], 2)
-        self.assertEqual(active_catalog["kit_version"], "2.1.0")
+        self.assertEqual(active_catalog["kit_version"], "3.0.0")
 
 
 if __name__ == "__main__":

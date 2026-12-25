@@ -25,4 +25,4 @@ related:
 | 9 | **Related artifacts linked** | Persona, related journeys/features, and RBAC noted | No — flag |
 | 10 | **Length / split** | Single cohesive journey stays single-file; split only when >=3 independent journeys OR >~3000 tokens | No — flag |
 | 11 | **Implementation-sufficiency & consistency** | Every AC is testable (Given/When/Then); every happy + alt/edge flow has a defined expected result; no internal contradictions | Yes |
-| 12 | **Grounding & glossary (advisory)** | L1 codebase/context pre-check (any configured context/`vault/` or repo `AGENTS.md`) + domain glossary and existing UI design-system component check; flags NEW capability or contradiction for `plan-feature` | No — flag (advisory) |
+| 12 | **Grounding & glossary (advisory)** | L1 codebase/context pre-check (any configured context/`vault/` or repo `AGENTS.md`) + domain glossary and existing UI design-system component check; flags NEW capability or contradiction for `plan` | No — flag (advisory) |

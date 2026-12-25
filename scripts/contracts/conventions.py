@@ -187,12 +187,12 @@ def validate_conventions_and_rubrics(root: Path) -> list[str]:
             errors.extend(validate_shape_c(path))
 
     shape_a_templates = (
-        root / ".agents" / "skills" / "save-output" / "assets" / "spec.template.md",
-        root / ".agents" / "skills" / "save-output" / "assets" / "user-journey.template.md",
-        root / ".agents" / "skills" / "save-output" / "assets" / "user-story.template.md",
-        root / ".agents" / "skills" / "save-output" / "assets" / "adr.template.md",
-        root / ".agents" / "skills" / "plan-feature" / "assets" / "plan.template.md",
-        root / ".agents" / "skills" / "breakdown-tasks" / "assets" / "tasks.template.md",
+        root / ".agents" / "skills" / "write-spec" / "assets" / "spec.shape-a.template.md",
+        root / ".agents" / "skills" / "write-spec" / "assets" / "user-journey.template.md",
+        root / ".agents" / "skills" / "write-spec" / "assets" / "user-story.template.md",
+        root / ".agents" / "skills" / "write-spec" / "assets" / "adr.template.md",
+        root / ".agents" / "skills" / "plan" / "assets" / "plan.shape-a.template.md",
+        root / ".agents" / "skills" / "decompose-tasks" / "assets" / "tasks.shape-a.template.md",
     )
     for template_path in shape_a_templates:
         if not template_path.is_file():

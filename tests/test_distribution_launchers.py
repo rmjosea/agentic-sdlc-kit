@@ -26,7 +26,7 @@ class DistributionLaunchersTests(unittest.TestCase):
         self.assertTrue(pkg_path.is_file(), "package.json must exist in root")
         data = json.loads(pkg_path.read_text(encoding="utf-8"))
         self.assertEqual(data["name"], "agentic-sdlc-kit")
-        self.assertEqual(data["version"], "2.1.0")
+        self.assertEqual(data["version"], "3.0.0")
         self.assertEqual(data["bin"]["agentic-sdlc-kit"], "./bin/cli.js")
         self.assertTrue((ROOT / "bin" / "cli.js").is_file(), "bin/cli.js must exist")
 
@@ -43,7 +43,24 @@ class DistributionLaunchersTests(unittest.TestCase):
 
         plugin_data = json.loads(plugin_path.read_text(encoding="utf-8"))
         self.assertEqual(plugin_data["name"], "agentic-sdlc-kit")
-        self.assertEqual(plugin_data["version"], "2.1.0")
+        self.assertEqual(plugin_data["version"], "3.0.0")
+
+    def test_release_metadata_version_consistency(self) -> None:
+        catalog = json.loads((ROOT / ".agents/kit-catalog.json").read_text())
+        for relative in ("package.json", ".claude-plugin/plugin.json"):
+            metadata = json.loads((ROOT / relative).read_text())
+            self.assertEqual(metadata["version"], catalog["kit_version"])
+        self.assertIn(catalog["kit_version"], (ROOT / "CHANGELOG.md").read_text())
+        # Data schemas must not couple artifact schema version to a kit release.
+        import re
+        for relative in (".agents/schemas/kit-catalog.schema.json",
+                         ".agents/schemas/manifest.schema.json"):
+            schema = json.loads((ROOT / relative).read_text())
+            version = schema["properties"]["kit_version"]
+            self.assertEqual(version["type"], "string")
+            for valid in ("2.1.0", "3.0.0"):
+                self.assertIsNotNone(re.search(version["pattern"], valid))
+            self.assertIsNone(re.search(version["pattern"], "   "))
 
     def test_node_cli_help(self) -> None:
         cli_path = ROOT / "bin" / "cli.js"

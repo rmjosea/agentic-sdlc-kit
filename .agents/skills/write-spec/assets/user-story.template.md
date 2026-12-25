@@ -5,7 +5,7 @@ updated: YYYY-MM-DD
 ---
 
 <!--
-TEMPLATE — user-story (definition / the WHAT). Written by `save-output`; judged by `judge-spec` against rubric-user-story.md.
+TEMPLATE — user-story (definition / the WHAT). Written by `write-spec`; judged by `judge-spec` against rubric-user-story.md.
 LANGUAGE: body in Spanish (business tier); frontmatter keys + reserved values (type, status) in English.
 PATH: features/{NNN}-{feature-slug}/stories/US-{N}-{kebab-slug}.md
 SCOPE: one INVEST story — Independent, Negotiable, Valuable, Estimable, Small (<= 1 sprint), Testable.

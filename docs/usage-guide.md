@@ -40,7 +40,7 @@ contracts instead.
 The full capability map is:
 
 ```text
-idea -> shape-idea -> write-spec -> plan -> decompose-tasks -> implement -> review
+idea -> drill-docs -> write-spec -> plan -> decompose-tasks -> implement -> review
 ```
 
 This is not a mandatory pipeline. Each skill is a gate that you use only when
@@ -92,25 +92,25 @@ part of the canonical installation contract:
 
 ### Catalog and profiles
 
-The catalog is the source of truth. The source kit release is `2.1.0`. It has
-twenty available skills and four modules. The default profile installs thirteen skills
-and no modules; full installs all twenty skills and all four modules.
+The catalog is the source of truth. The source kit release is `3.0.0`. It has
+sixteen available skills and four modules. The default profile installs thirteen skills
+and no modules; full installs all sixteen skills and all four modules.
 These canonical tables are checked against `.agents/kit-catalog.json`.
 
 <!-- contract:catalog-groups:start -->
 | Group | Members |
 | --- | --- |
-| core | `drill-docs`, `save-output`, `judge-spec`, `plan-feature`, `breakdown-tasks`, `implement`, `close-spec` |
+| core | `drill-docs`, `write-spec`, `judge-spec`, `plan`, `decompose-tasks`, `implement`, `close-spec` |
 | utilities | `git-conventions`, `create-skill`, `agents-creator`, `setup`, `ask-kit`, `contribute` |
-| optional | `estimate-effort`, `domain-model`, `review`, `shape-idea`, `write-spec`, `plan`, `decompose-tasks` |
+| optional | `estimate-effort`, `domain-model`, `review` |
 | modules | `evidence`, `enforcement`, `multi-repo`, `compliance` |
 <!-- contract:catalog-groups:end -->
 
 <!-- contract:profiles:start -->
 | Profile | Skills | Modules |
 | --- | --- | --- |
-| default | `drill-docs`, `save-output`, `judge-spec`, `plan-feature`, `breakdown-tasks`, `implement`, `close-spec`, `git-conventions`, `create-skill`, `agents-creator`, `setup`, `ask-kit`, `contribute` | none |
-| full | `drill-docs`, `save-output`, `judge-spec`, `plan-feature`, `breakdown-tasks`, `implement`, `close-spec`, `git-conventions`, `create-skill`, `agents-creator`, `setup`, `ask-kit`, `contribute`, `estimate-effort`, `domain-model`, `review`, `shape-idea`, `write-spec`, `plan`, `decompose-tasks` | `evidence`, `enforcement`, `multi-repo`, `compliance` |
+| default | `drill-docs`, `write-spec`, `judge-spec`, `plan`, `decompose-tasks`, `implement`, `close-spec`, `git-conventions`, `create-skill`, `agents-creator`, `setup`, `ask-kit`, `contribute` | none |
+| full | `drill-docs`, `write-spec`, `judge-spec`, `plan`, `decompose-tasks`, `implement`, `close-spec`, `git-conventions`, `create-skill`, `agents-creator`, `setup`, `ask-kit`, `contribute`, `estimate-effort`, `domain-model`, `review` | `evidence`, `enforcement`, `multi-repo`, `compliance` |
 <!-- contract:profiles:end -->
 
 <!-- contract:module-dependencies:start -->
@@ -672,7 +672,7 @@ seven days, and accepted invitations assign the selected workspace role.
 ### Step 1: shape the idea
 
 ```text
-Use shape-idea to develop the workspace invitation feature. Ask one
+Use drill-docs to develop the workspace invitation feature. Ask one
 high-impact question at a time, offer distinct alternatives when useful, mark
 one as Recommended, and write no files. Continue until only non-material
 uncertainty remains, then present the shared understanding for approval.
@@ -1119,7 +1119,7 @@ the plan and invalidate affected tasks.
 | Need | Prompt |
 | --- | --- |
 | Select a route | `Recommend the least durable safe gate; do not edit.` |
-| Shape an idea | `Use shape-idea; ask one material question at a time.` |
+| Shape an idea | `Use drill-docs; ask one material question at a time.` |
 | Store behavior | `Use write-spec; keep implementation choices out.` |
 | Design implementation | `Use plan; inspect the repository before deciding.` |
 | Build task graph | `Use decompose-tasks; do not redesign the plan.` |
@@ -1194,9 +1194,9 @@ infer semantic equivalence, validate code behavior, or scan classic artifacts
 or noncanonical custom roots. Zero active features means no Shape A coverage.
 For those layouts, use the relevant artifact controls and manual review.
 
-Use the default Shape A workflow for new projects; retain the optional classic
-chain for existing ID/fingerprint-based artifacts. Do not mix formats without
-migration. Both share the research protocol. See
+Use Shape A for new projects; the same unified skills select the existing classic
+ID/fingerprint contract when maintaining older artifacts. Do not mix formats without
+migration. Both formats share one research protocol. See
 [composition](../.agents/conventions/composition.md).
 
 Run the source checkout gate with `python3 scripts/check_quality.py`. Installed
@@ -1204,3 +1204,7 @@ projects use their own test commands and the installed read-only tools. GitHub
 Actions uses the source gate; it becomes a merge requirement only with repository
 branch protection configured. See [benchmark methodology](benchmarking.md) for
 complex executable cases and limitations.
+
+### Upgrade from duplicated skill versions
+
+`shape-idea` → `drill-docs`, `save-output` → `write-spec`, `plan-feature` → `plan`, and `breakdown-tasks` → `decompose-tasks`. Run the installer with `--dry-run` first. Retired managed components are removed transactionally only if their full directory hash matches the ownership manifest. Any modified or unknown retired directory, or conflicting successor kept by the conflict policy, blocks the upgrade; back it up and reconcile its custom guidance before rerunning. Existing specs and plans are not rewritten.
