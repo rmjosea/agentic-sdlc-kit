@@ -10,7 +10,7 @@ target_repos:
 ---
 
 <!--
-TEMPLATE — plan (implementation / the HOW). Written by `plan-feature`; gated against rubric-plan.md.
+TEMPLATE — plan (implementation / the HOW). Written by `plan`; gated against rubric-plan.md.
 LANGUAGE: body in Spanish (business tier — lives in features/); keep canonical technical terms (endpoint, NFR, rollback). Frontmatter keys + reserved values (type, status) in English.
 PATH: features/{NNN}-{feature-slug}/plan.md (single) OR a plan/ folder (00-overview.md + children) when crossing ~3000 tokens (.agents/conventions/output-splitting.md). Companions (data-model.md / api.md / event.md / test-plan.md) are added per new interface — invention-driven (.agents/conventions/conventions.md).
 Fill every {placeholder} and delete these guidance comments before saving.

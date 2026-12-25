@@ -10,11 +10,13 @@ For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`
 Convert approved product behavior into a technically coherent design.
 Do not modify production code.
 
-## Discover
+Apply the selected-delta integrity checkpoint in `.agents/conventions/composition.md`.
+
+## Discover — Search-First
 
 1. Read only the authoritative source intent and relevant repository guidance;
    preserve links to every source.
-2. Inspect the codebase, tests, dependencies, and established conventions.
+2. Inspect actual code, configuration, migrations, tests, dependencies and conventions. Use context_search.py per loading-recipes (auto then scoped code) and verify candidate symbols/line windows. Confirm target_repos against actual checkout boundaries. Adopt -> Extend -> Compose -> Build; reuse existing utilities and UI components (Zero Duplication). Research new dependencies only when needed.
 3. Separate repository findings/facts, confirmed constraints, assumptions, agent
    inferences, unknowns, and proposed technical choices. Code shows the current
    implementation, not product intent or decision rationale.
@@ -25,7 +27,7 @@ Do not modify production code.
 
 Resolve the destination only when this operation will inspect or write planning
 artifacts. Reject any `.agents/project.md` as unsupported before writing. If
-`.agents/project.json` is absent, use the `.work/` fallback. If it exists,
+`.agents/project.json` is absent, co-locate a Shape A plan with its feature; use the `.work/` fallback for classic or issue/contract-only plan work. If it exists,
 validate it with `.agents/skills/setup/assets/project.schema.json` and apply
 `.agents/skills/setup/references/project-config.md`. Stop on any invalid config
 rather than guessing or falling back. Use recognized `roots.work` as
@@ -71,8 +73,21 @@ independent review, or moving it out materially reduces task context. Possible
 artifacts include `architecture.md`, `data-model.md`, `api-contract.md`,
 `migration.md`, and `test-strategy.md`.
 
-Use [assets/plan.template.md](assets/plan.template.md) and write temporary
-planning artifacts under `<work-root>/<feature>/`.
+Preserve the source artifact format. When an accepted issue, contract or confirmed request requires a plan but no spec, use the classic plan format and link the accepted intent; do not manufacture a specification. For new Shape A work with a selected spec, use the
+[Shape A plan](assets/plan.shape-a.template.md), co-located with the feature (or
+recognized work root); record spec_version, target_repos, current stack sources,
+§3 changes and reused golden-example code, §4 decisions and §6 rollback.
+Create field-level Zero-Invention Companions for every new interface:
+`data-model.md`, `api.md`, `event.md` as applicable, and `test-plan.md`
+with concrete Given/When/Then inputs and expected results. Include UI test IDs
+where relevant. Map each AC and NFR in §5 to:
+- Ring 1: Task/Unit & Contract checks;
+- Ring 2: Feature E2E for user flows or cross-repo changes;
+- Ring 3: Full-App E2E Regression for L/XL and shared surfaces.
+
+Check `.agents/skills/judge-spec/rubric-plan.md`; split only when warranted.
+For existing classic contracts and plan-only work use [assets/plan.template.md](assets/plan.template.md)
+and its versioned assets, under `<work-root>/<feature>/`.
 If the `evidence` module is active under `AGENTS.md` and duration, coordination,
 or risk warrants a record, load
 its `MODULE.md` and initialize only its plan-relevant contract and sources. If
@@ -86,6 +101,8 @@ the plan `draft` while a material decision or user confirmation is pending; set
 it to `approved` only after the user confirms the complete technical direction.
 
 ## Quality gate
+
+Require approved source intent (Shape A spec must pass judge-spec). Summarize the confirmed technical direction before writing. State security/privacy and rollout requirements proportionately.
 
 Verify that:
 

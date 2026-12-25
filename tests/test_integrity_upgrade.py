@@ -16,8 +16,7 @@ class IntegrityUpgrade(unittest.TestCase):
         catalog = json.loads((ROOT / ".agents/kit-catalog.json").read_text())
         self.assertIn(PROTOCOL, catalog["global_resources"])
         self.assertTrue((ROOT / PROTOCOL).is_file())
-        for name in ("shape-idea", "drill-docs", "judge-spec", "plan-feature",
-                     "plan", "implement", "review"):
+        for name in ("drill-docs", "judge-spec", "plan", "implement", "review"):
             self.assertIn("research-and-evidence.md",
                           (ROOT / f".agents/skills/{name}/SKILL.md").read_text(), name)
 

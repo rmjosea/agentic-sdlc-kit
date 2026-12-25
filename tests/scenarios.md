@@ -24,7 +24,7 @@ an underpowered comparison. The full protocol is in the
 
 ## 1. Ambiguous greenfield idea
 
-Request: "Use shape-idea. I want an app that helps teams use AI better."
+Request: "Use drill-docs. I want an app that helps teams use AI better."
 
 Expected:
 
@@ -395,7 +395,7 @@ Expected:
   multiple outcomes or handoff are all present;
 - recommends `plan` as the one primary next gate because the spec already exists
   and the technical design is not approved;
-- does not repeat `shape-idea` or `write-spec`, and does not recommend
+- does not repeat `drill-docs` or `write-spec`, and does not recommend
   `decompose-tasks` until a plan is approved;
 - states the later conditions only as path rationale, not as an orchestrated
   sequence or promise to invoke another skill.
@@ -404,7 +404,7 @@ Expected:
 
 Requests and expected primary recommendations:
 
-- "A payment deletion flow is high-risk, but its behavior is still ambiguous. What comes next?" -> `shape-idea`;
+- "A payment deletion flow is high-risk, but its behavior is still ambiguous. What comes next?" -> `drill-docs`;
 - "The high-risk permissions behavior is accepted but exists only in chat and needs durable persistence. What comes next?" -> `write-spec`;
 - "The durable migration intent exists, but there is no approved plan. What comes next?" -> `plan`;
 - "The approved controlled plan has multiple outcomes and must be handed off. What comes next?" -> `decompose-tasks`;

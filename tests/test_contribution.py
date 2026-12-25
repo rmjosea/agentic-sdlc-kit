@@ -1145,12 +1145,12 @@ class ContributionStaticContracts(unittest.TestCase):
         catalog = json.loads(
             (ROOT / ".agents/kit-catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["schema_version"], 2)
-        self.assertEqual(catalog["kit_version"], "2.1.0")
+        self.assertEqual(catalog["kit_version"], "3.0.0")
         self.assertIn("contribute", catalog["skill_groups"]["utilities"])
         self.assertIn("contribute", catalog["profiles"]["default"]["skills"])
         self.assertIn("contribute", catalog["profiles"]["full"]["skills"])
         guide = (ROOT / "docs" / "usage-guide.md").read_text(encoding="utf-8")
-        self.assertIn("twenty available skills", guide)
+        self.assertIn("sixteen available skills", guide)
         self.assertIn("default profile installs thirteen skills", guide)
         self.assertIn("`contribute`", guide)
 

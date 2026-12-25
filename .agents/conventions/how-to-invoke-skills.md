@@ -28,8 +28,8 @@ Name the skill or use `/<skill-name>`:
 ```text
 > Invoca la skill drill-docs sobre este texto: ...
 > Usa judge-spec sobre features/005-cambio-iban/spec.md
-> Ejecuta plan-feature sobre features/005-cambio-iban/spec.md
-> Ejecuta breakdown-tasks sobre features/005-cambio-iban/plan.md
+> Ejecuta plan sobre features/005-cambio-iban/spec.md
+> Ejecuta decompose-tasks sobre features/005-cambio-iban/plan.md
 > Ejecuta implement sobre features/005-cambio-iban/tasks.md
 > Ejecuta close-spec sobre features/005-cambio-iban/spec.md
 ```
@@ -38,10 +38,10 @@ Name the skill or use `/<skill-name>`:
 Declare the desired chain upfront; the agent runs one gate at a time and asks for confirmation at each approval boundary:
 
 ```text
-> Quiero ir de esta nota al spec aprobado: drill-docs -> save-output -> judge-spec.
+> Quiero ir de esta nota al spec aprobado: drill-docs -> write-spec -> judge-spec.
 ```
 
 ## When manual edits are allowed vs discouraged
 
 - **Allowed without a skill:** fixing a typo, updating a link, or minor formatting while keeping `updated: YYYY-MM-DD` current.
-- **Do not bypass skills for:** flipping `status` (`judge-spec` or `close-spec`), adding/removing acceptance criteria (`judge-spec`), generating a technical plan (`plan-feature`), decomposing tasks (`breakdown-tasks`), or implementing and validating tasks (`implement`).
+- **Do not bypass skills for:** flipping `status` (`judge-spec` or `close-spec`), adding/removing acceptance criteria (`judge-spec`), generating a technical plan (`plan`), decomposing tasks (`decompose-tasks`), or implementing and validating tasks (`implement`).

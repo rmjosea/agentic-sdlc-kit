@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — research and integrity candidate
+## 3.0.0 — release candidate (unreleased)
+
+- One skill per responsibility: drill-docs, write-spec, plan, decompose-tasks. Remove four redundant entrypoints; retain separate versioned artifact contracts under canonical owners.
+- Upgrade retires unchanged managed duplicates transactionally; preserves unknown/customized skills by stopping instead of deleting them.
+- Redesign README and original vector diagrams.
+
+### Research and integrity
 
 - Integrate audited harness-v2 changes locally; harden scoped context discovery,
   companion diagnostics, metrics honesty and preview-only task scheduling.
@@ -12,6 +18,5 @@
   with CI; preserve existing classic artifact checks.
 - Add executable concurrent reservation and migration/transaction scenarios and
   an isolated agent evaluation setup.
-- Retain optional skills and classic compatibility; do not remove files merely
-  because their role overlaps with newer workflows.
-- Candidate reviewed independently for code and functional correctness; complete feature-lane case included. Remote CI and maintainer merge approval remain pending. No published version or comparative performance claim.
+- Retain distinct optional skills and classic artifact compatibility.
+- Reference feature-lane applications, independent migration review and local quality gates. No comparative model performance claim.

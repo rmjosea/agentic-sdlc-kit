@@ -215,9 +215,9 @@
       "format": "markdown",
       "owner": {
         "kind": "skill",
-        "name": "plan-feature"
+        "name": "plan"
       },
-      "template": "skills/plan-feature/assets/plan.template.md",
+      "template": "skills/plan/assets/plan.shape-a.template.md",
       "schema": null,
       "lifecycle": "shape-a",
       "root": {
@@ -241,9 +241,9 @@
       "format": "markdown",
       "owner": {
         "kind": "skill",
-        "name": "save-output"
+        "name": "write-spec"
       },
-      "template": "skills/save-output/assets/spec.template.md",
+      "template": "skills/write-spec/assets/spec.shape-a.template.md",
       "schema": null,
       "lifecycle": "shape-a",
       "root": {
@@ -267,9 +267,9 @@
       "format": "markdown",
       "owner": {
         "kind": "skill",
-        "name": "breakdown-tasks"
+        "name": "decompose-tasks"
       },
-      "template": "skills/breakdown-tasks/assets/tasks.template.md",
+      "template": "skills/decompose-tasks/assets/tasks.shape-a.template.md",
       "schema": null,
       "lifecycle": "shape-a",
       "root": {
@@ -679,9 +679,9 @@
       "format": "markdown",
       "owner": {
         "kind": "skill",
-        "name": "save-output"
+        "name": "write-spec"
       },
-      "template": "skills/save-output/assets/user-journey.template.md",
+      "template": "skills/write-spec/assets/user-journey.template.md",
       "schema": null,
       "lifecycle": "shape-a",
       "root": {
@@ -705,9 +705,9 @@
       "format": "markdown",
       "owner": {
         "kind": "skill",
-        "name": "save-output"
+        "name": "write-spec"
       },
-      "template": "skills/save-output/assets/user-story.template.md",
+      "template": "skills/write-spec/assets/user-story.template.md",
       "schema": null,
       "lifecycle": "shape-a",
       "root": {

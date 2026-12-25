@@ -1,6 +1,6 @@
 ---
 name: judge-spec
-description: Use when a definition artifact on disk (spec, user-journey, user-story, ADR, decision, user-persona, business-context) needs quality scoring, clarification, and iterative surgical improvement against its per-type rubric until the human explicitly approves it (draft -> review -> needs-work -> approved). Do NOT use to write a technical plan (use plan-feature) or to seal an implemented spec (use close-spec).
+description: Use when a definition artifact on disk (spec, user-journey, user-story, ADR, decision, user-persona, business-context) needs quality scoring, clarification, and iterative surgical improvement against its per-type rubric until the human explicitly approves it (draft -> review -> needs-work -> approved). Do NOT use to write a technical plan (use plan) or to seal an implemented spec (use close-spec).
 ---
 
 # judge-spec
@@ -19,9 +19,9 @@ Clarify, score, and surgically refine an on-disk definition artifact against its
 
 ## When NOT to use
 
-- The specification is already `approved` and needs technical design -> use `plan-feature`.
+- The specification is already `approved` and needs technical design -> use `plan`.
 - Implementation is merged and the specification needs notarized closure -> use `close-spec`.
-- No artifact file exists on disk yet -> use `drill-docs` and `save-output` first.
+- No artifact file exists on disk yet -> use `drill-docs` and `write-spec` first.
 
 ## Inputs
 
@@ -43,8 +43,8 @@ Clarify, score, and surgically refine an on-disk definition artifact against its
 | [rubric-user-journey.md](rubric-user-journey.md) | `type: user-journey` |
 | [rubric-user-story.md](rubric-user-story.md) | `type: user-story` |
 | [rubric-adr.md](rubric-adr.md) | `type: adr` |
-| [rubric-plan.md](rubric-plan.md) | `type: plan` (coverage & grounding gate for `plan-feature`) |
-| [rubric-tasks.md](rubric-tasks.md) | `type: tasks` (bidirectional traceability gate for `breakdown-tasks`) |
+| [rubric-plan.md](rubric-plan.md) | `type: plan` (coverage & grounding gate for `plan`) |
+| [rubric-tasks.md](rubric-tasks.md) | `type: tasks` (bidirectional traceability gate for `decompose-tasks`) |
 
 For artifact types without a dedicated rubric (`decision`, `user-persona`, `business-context`), apply the **Generic artifact checklist** below.
 
@@ -55,7 +55,7 @@ For artifact types without a dedicated rubric (`decision`, `user-persona`, `busi
 1. Read the artifact and extract `type` from Shape A frontmatter.
 2. Load only the matching `rubric-{type}.md` (or the Generic artifact checklist below). **One type, one rubric, one session.**
 3. **Optional L1 grounding, glossary, and staleness pre-check:**
-   - For `spec`, `user-journey`, or `user-story`, run `python3 .agents/tools/context_search.py --root . --query "<domain-term>" --top-k 5` (per `.agents/conventions/loading-recipes.md`) and check the project glossary (`glossary.md` / `CONTEXT.md` when present). Code feasibility here is a **non-blocking advisory** (`FLAG` for `plan-feature`), while domain-term contradictions are flagged for resolution.
+   - For `spec`, `user-journey`, or `user-story`, run `python3 .agents/tools/context_search.py --root . --query "<domain-term>" --top-k 5` (per `.agents/conventions/loading-recipes.md`) and check the project glossary (`glossary.md` / `CONTEXT.md` when present). Code feasibility here is a **non-blocking advisory** (`FLAG` for `plan`), while domain-term contradictions are flagged for resolution.
    - If re-judging an amended specification that already has a downstream `plan.md` or `tasks.md` (or checking item revisions with `python3 .agents/tools/fingerprint_artifact.py`), identify and flag which downstream sections or tasks become `stale`.
 
 ### 1. Score every dimension
@@ -78,7 +78,7 @@ For artifact types without a dedicated rubric (`decision`, `user-persona`, `busi
 
 11. Apply confirmed answers surgically and re-score only changed dimensions.
 12. Stop and escalate after **5 iterations** if still unresolved.
-13. Flip `status: approved` **only on explicit human confirmation**; never self-approve. Recommend `plan-feature` as the next step when approved.
+13. Flip `status: approved` **only on explicit human confirmation**; never self-approve. Recommend `plan` as the next step when approved.
 
 ## Generic artifact checklist (fallback)
 
@@ -88,4 +88,4 @@ Block on `FAIL` in any of: (1) **Well-defined** purpose/scope/audience; (2) **In
 
 - Flipping `status: approved` without explicit human confirmation.
 - Dumping multiple blocking questions at once.
-- Blocking definition approval on code-level grounding (owned by `plan-feature`).
+- Blocking definition approval on code-level grounding (owned by `plan`).

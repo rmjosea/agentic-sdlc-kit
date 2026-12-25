@@ -11,16 +11,16 @@ related:
 # Composition
 
 > [!info] When to load
-> Load when chaining skills end-to-end (`drill-docs -> save-output -> judge-spec -> plan-feature -> breakdown-tasks -> implement -> close-spec`) or recovering from a blocked iteration. Prerequisites: `AGENTS.md`.
+> Load when chaining skills end-to-end (`drill-docs -> write-spec -> judge-spec -> plan -> decompose-tasks -> implement -> close-spec`) or recovering from a blocked iteration. Prerequisites: `AGENTS.md`.
 
 ## Two layers, one pipeline
 
-Skills split into two pipelines that meet at `judge-spec -> plan-feature`:
+Skills split into two pipelines that meet at `judge-spec -> plan`:
 
 | Pipeline | Skills | Output |
 |---|---|---|
-| **Definition** (the WHAT) | `drill-docs -> save-output -> judge-spec` (loop) | An approved artifact (`user-journey`, `user-story`, `spec`, `adr`, `decision`, `business-context`) |
-| **Implementation** (the HOW) | `plan-feature -> breakdown-tasks -> implement -> close-spec` | Implemented + validated change(s) in the target code repo(s) |
+| **Definition** (the WHAT) | `drill-docs -> write-spec -> judge-spec` (loop) | An approved artifact (`user-journey`, `user-story`, `spec`, `adr`, `decision`, `business-context`) |
+| **Implementation** (the HOW) | `plan -> decompose-tasks -> implement -> close-spec` | Implemented + validated change(s) in the target code repo(s) |
 
 **Skills are independent.** Invoke any skill on its own and **stop when you have what you need**. No skill automatically invokes the next one without user confirmation.
 
@@ -33,7 +33,7 @@ unstructured input
 drill-docs (extract structure in chat — no file written yet)
     │
     ▼
-save-output (write artifact + Shape A frontmatter to disk; split if >~3000 tokens)
+write-spec (write artifact + Shape A frontmatter to disk; split if >~3000 tokens)
     │
     ▼
 judge-spec <────────────┐
@@ -44,10 +44,10 @@ judge-spec <────────────┐
     ├───────────────────┘ (max 5 iterations before escalating)
     │
     ▼
-plan-feature (Explore -> Interrogate -> Plan -> Verify; records target_repos + zero-invention companions)
+plan (Explore -> Interrogate -> Plan -> Verify; records target_repos + zero-invention companions)
     │
     ▼
-breakdown-tasks (atomic 'Do X -> Verify Y' tasks grouped by repo in a single tasks.md)
+decompose-tasks (atomic 'Do X -> Verify Y' tasks grouped by repo in a single tasks.md)
     │
     ▼
 implement <─────────────┐  per repo, cold-start per task
@@ -66,11 +66,11 @@ Read the specification's frontmatter `status` and inspect which files exist in `
 
 | Spec status | Other signal | Next skill |
 |---|---|---|
-| *(no file yet, unstructured idea)* | — | `drill-docs` -> `save-output` |
-| *(no file yet, structured draft ready)* | — | `save-output` |
+| *(no file yet, unstructured idea)* | — | `drill-docs` -> `write-spec` |
+| *(no file yet, structured draft ready)* | — | `write-spec` |
 | `draft` / `review` / `needs-work` / `legacy-pending-review` | — | `judge-spec` (loop) |
-| `approved` | no `plan.md` yet | `plan-feature` |
-| `approved` | `plan.md` exists + human reviewed, no `tasks.md` | `breakdown-tasks` |
+| `approved` | no `plan.md` yet | `plan` |
+| `approved` | `plan.md` exists + human reviewed, no `tasks.md` | `decompose-tasks` |
 | `approved` | `tasks.md` exists, not all tasks `[x]` | `implement` (per repo) |
 | `approved` | `tasks.md` all `[x]` + implementation merged | `close-spec` |
 | `implemented` | — | done — specification sealed |
@@ -78,19 +78,18 @@ Read the specification's frontmatter `status` and inspect which files exist in `
 ## Recovery paths
 
 - **`judge-spec` returns `needs-work` repeatedly** -> stop after 5 iterations and escalate to a human reviewer.
-- **Specification needs substantial rework during `plan-feature` or `implement`** -> flip specification status back to `needs-work` and re-run `judge-spec` before continuing.
+- **Specification needs substantial rework during `plan` or `implement`** -> flip specification status back to `needs-work` and re-run `judge-spec` before continuing.
 - **A task fails twice in `implement`** -> circuit breaker triggers: stop without committing or marking `[x]`, emit a structured diagnosis (code, test, task, or plan gap), and resume from a clean context.
 - **Feature-level AC gate fails in `implement`** -> reopen the offending task(s) in `tasks.md` and return to the per-task loop.
 
 ## Workflow compatibility
 
-Use the canonical chain above for new Shape A artifacts. The optional classic
-chain (`shape-idea -> write-spec -> plan -> decompose-tasks -> implement -> review`)
-retains its own versioned artifact IDs, fingerprints and graph contracts. Do not
-mix formats without an explicit migration. `review` evaluates implementation;
+Use one canonical skill chain. The default format for new work is Shape A;
+existing classic artifacts retain their versioned IDs, fingerprints and graph
+contracts. The same skills choose the matching artifact format; never mix
+formats without explicit migration. `review` assesses implementation;
 `close-spec` notarizes completed Shape A work and is not a substitute for review.
-Both share the same research, security and human-decision protocols; do not
-duplicate those policies inside skills.
+This is one workflow, not two copies of the same capabilities.
 
 
 ## Integrity checkpoints

@@ -8,7 +8,7 @@ related:
 # Rubric — `plan`
 
 > [!info] When to load
-> Load to gate `plan-feature` output (`plan.md` and its field-level companions). Judges coverage, repository grounding, and zero-invention interface completeness.
+> Load to gate `plan` output (`plan.md` and its field-level companions). Judges coverage, repository grounding, and zero-invention interface completeness.
 
 ## Quality dimensions
 

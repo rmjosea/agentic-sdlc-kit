@@ -83,11 +83,11 @@ of these concrete paths:
 
 Select only gates that add value:
 
-- product ambiguity, unstructured input, or ideation -> `drill-docs` (or `shape-idea` when using the classic flow);
-- materialize or persist accepted product behavior -> `save-output` (or `write-spec`);
+- product ambiguity, unstructured input, or ideation -> `drill-docs`;
+- materialize or persist accepted product behavior -> `write-spec`;
 - score, clarify, and approve an on-disk definition artifact with its rubric -> `judge-spec`;
-- non-obvious implementation approach, architecture, `target_repos`, zero-invention companions, compatibility, rollout, or test strategy -> `plan-feature` (or `plan`);
-- approved design with multiple tasks, repo grouping, handoff, or parallel work -> `breakdown-tasks` (or `decompose-tasks`);
+- non-obvious implementation approach, architecture, `target_repos`, zero-invention companions, compatibility, rollout, or test strategy -> `plan`;
+- approved design with multiple tasks, repo grouping, handoff, or parallel work -> `decompose-tasks`;
 - bounded build or fix with test-first and stack juez validation -> `implement`;
 - notarized specification closure after all tasks are `[x]` and merged -> `close-spec`;
 - standalone review or acceptance assessment -> `review`;
@@ -106,7 +106,7 @@ the path classification never changes the selected skill's responsibility.
 Evaluate these transitions in order against evidence and recommend the first
 unsatisfied gate:
 
-1. Intent materially ambiguous -> `shape-idea`.
+1. Intent materially ambiguous -> `drill-docs`.
 2. Accepted intent that needs durable persistence -> `write-spec`.
 3. Durable intent without an approved plan -> `plan`.
 4. Approved plan with multiple outcomes or handoff -> `decompose-tasks`.

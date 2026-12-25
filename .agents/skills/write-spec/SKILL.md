@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Persist an approved understanding of what a product or software change must do as one cohesive specification or several atomic capability specifications. Use when ideation or requirements have been confirmed and the user asks to write, store, generate, split, or update specs. Keep implementation choices out unless they are confirmed constraints.
+description: Persist a structured product draft as a specification, user story, journey, ADR, decision, persona, or business-context artifact. Preserve existing versioned specifications without changing format. Use when ideation or requirements have been confirmed and the user asks to write, store, generate, split, or update specs. Keep implementation choices out unless they are confirmed constraints.
 ---
 
 # Write Product Specifications
@@ -15,9 +15,9 @@ from `AGENTS.md` when that contract would add no value.
 ## Preconditions
 
 Require an explicitly approved conversational understanding or equivalent
-source authority. Identify and link every authoritative input; do not treat
+source authority before marking approved; a structured draft can be persisted as draft for judging. Identify and link every authoritative input; do not treat
 repository behavior as product authority. If sources contradict or material
-product ambiguity remains, return to `shape-idea`.
+product ambiguity remains, return to `drill-docs`.
 
 ## Choose spec boundaries
 
@@ -37,17 +37,29 @@ Before writing multiple specs, show the proposed boundaries, dependencies, and
 rationale. Ask for confirmation when the decomposition materially affects scope
 or delivery.
 
-## Resolve the specification root
+## Resolve the specification root and format
 
 Resolve the destination only when this operation will inspect or write specs.
 Reject any `.agents/project.md` as unsupported before writing. If
-`.agents/project.json` is absent, use `specs/`. If it exists, validate it with
+`.agents/project.json` is absent, use `features/{NNN}-{slug}/` for new Shape A specs; use `specs/` only for an existing classic workflow or an explicitly requested classic spec. If it exists, validate it with
 `.agents/skills/setup/assets/project.schema.json` and apply
 `.agents/skills/setup/references/project-config.md`. Stop on any invalid config
 rather than guessing or falling back. Use recognized `roots.specs` as
 `<specs-root>`.
 
-## Write
+## Write — one procedure, select the existing artifact format
+
+Default to Shape A for new work. Follow the confirmed artifact type and destination
+in `.agents/conventions/conventions.md`; preserve existing formats and stable IDs.
+For a Shape A draft use [assets/spec.shape-a.template.md](assets/spec.shape-a.template.md)
+or [user journey](assets/user-journey.template.md), [user story](assets/user-story.template.md)
+and [ADR](assets/adr.template.md) as applicable. Preserve source, scope, persona,
+trigger, ACs, constraints and deferred questions (`[NEEDS CLARIFICATION]` + owner).
+Set `type`, `status: draft`, `updated: YYYY-MM-DD` and use numbered ACs.
+Split only for genuinely independent content or the token threshold in
+`.agents/conventions/output-splitting.md`; preserve reciprocal child/parent links.
+Ask before overwriting. Report paths, open questions and recommend `judge-spec`.
+Do not require a separate spec index for Shape A. For classic artifacts only:
 
 Use [assets/spec.template.md](assets/spec.template.md). Remove sections that do
 not add information. Store:
@@ -75,7 +87,7 @@ draft -> approved -> [planned] -> implemented -> verified
 
 Only advance a state when its evidence exists. Do not renumber an existing spec
 after its ID has been referenced by a plan, task, commit, or review.
-This skill owns `draft -> approved`; later workflow skills own subsequent
+For classic artifacts this skill owns `draft -> approved`; for Shape A approval use `judge-spec`. Later workflow skills own subsequent
 transitions defined in `AGENTS.md`.
 
 `planned` is optional. Move directly from `approved` to `implemented` when the
@@ -128,6 +140,6 @@ Before finishing, verify:
 - no implementation preference is disguised as a requirement;
 - spec boundaries are cohesive and minimally coupled;
 - open questions are explicit and block planning when material.
-- frontmatter uses a stable ID, normalized state, source links, and explicit
+- frontmatter (classic only) uses a stable ID, normalized state, source links, and explicit
   dependencies;
 - the index matches the specs on disk when more than one spec exists.
