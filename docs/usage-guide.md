@@ -72,7 +72,7 @@ The governing rule is:
 
 Keep provenance explicit throughout every route: accepted human/source input is
 authoritative; confirmed rationale and constraints remain sourced; observed code
-is repository evidence, not authority for why; assumptions and agent inferences
+is the authority for actual behavior, not authority for why; assumptions and agent inferences
 stay labeled; unresolved material facts remain unknown. Trace the artifacts that
 actually exist (`intent/spec -> plan when needed -> tasks when needed -> diff ->
 checks/review`) without manufacturing missing gates.
@@ -1029,10 +1029,10 @@ An `approved` verdict also requires:
 
 The kit ships four additional zero-dependency CLI helpers installed alongside `.agents/tools/fingerprint_artifact.py` and `.agents/tools/check_artifact_ids.py`:
 
-- `python3 .agents/tools/context_search.py --root . --query "<term>" [--scope auto|vault|code] [--top-k 5]` — 3-cycle Iterative Retrieval across any `vault/` layout or live source code, returning ranked files (`score >= 0.7`), verified disk paths, UI selectors, extracted code symbols (`class`, `def`, `function`, `@Component`, `@Controller` with line numbers `Lxx`), and matched line snippets without burning LLM tokens on full-file reads.
-- `python3 .agents/tools/check_companions.py --root . --feature-dir features/{NNN}-{slug}` — Deterministically verifies that endpoints, event names, fields, and `data-testid` attributes declared in `api.md`, `event.md`, and `data-model.md` exist in the codebase and flags `snake_case` vs `camelCase` drift with exact `file:line` locations.
-- `bash .agents/tools/ralph-loop.sh features/{NNN}-{slug}/tasks.md [--repo <id>] [--tasks T01,T02] [--only-autonomous]` — Clean-context per-task execution loop that passes model capability via CLI flags (0 `.env` edit iterations), pauses on interactive `[I]` tasks, and stops after 2 failed attempts (*Circuit Breaker*).
-- `python3 .agents/tools/metrics_report.py --root . [--tasks features/{NNN}-{slug}/tasks.md]` — Summarizes task completion by repo/modality and reports `Pass@1`, sessions executed, and `.env` iterations saved from `.work/metrics.jsonl`.
+- `python3 .agents/tools/context_search.py --root . --query "<term>" [--scope auto|vault|code] [--top-k 5]` — 3-cycle Iterative Retrieval across any `vault/` layout or live source code, returning ranked candidate files (heuristic scores), repository-confined path-existence hints, UI selectors, extracted code symbols (`class`, `def`, `function`, `@Component`, `@Controller` with line numbers `Lxx`), and matched line snippets without burning LLM tokens on full-file reads.
+- `python3 .agents/tools/check_companions.py --root . --feature-dir features/{NNN}-{slug}` — Advisory scan for contract tokens, routes, fields and selectors. Inspect findings and use real contract tests; an absence of lexical findings does not prove conformance.
+- `bash .agents/tools/ralph-loop.sh features/{NNN}-{slug}/tasks.md --dry-run [--repo <id>] [--tasks T01,T02] [--only-autonomous]` — Read-only schedule preview; does not launch agents or write metrics.
+- `python3 .agents/tools/metrics_report.py --root . [--tasks features/{NNN}-{slug}/tasks.md]` — Summarizes recorded attempts, duration and first-attempt pass rate from `.work/metrics.jsonl`; it does not infer counterfactual savings or certify task success.
 
 ## 15. Validation commands
 
@@ -1173,3 +1173,34 @@ Work is complete only when:
 - skipped checks, residual risks, and follow-up work are explicit.
 
 Never accept “it should work” as completion evidence.
+
+
+## Research, integrity and quality gates
+
+Use [research and evidence](../.agents/conventions/research-and-evidence.md)
+only for material knowledge gaps. Choose R0–R3 based on risk and uncertainty,
+verify actual sources and reuse evidence if still applicable. Never ask a user
+to supply a technical fact that can be responsibly verified, nor make their
+product decisions for them.
+
+For canonical Shape A artifacts, run
+`python3 .agents/tools/check_specs.py --root . --feature NNN-slug`. The checker reads active
+`features/*/spec.md` or `spec/00-overview.md` plus direct Markdown chapters.
+Use acceptance tables with `AC-01`-style identifiers, and an optional
+`## Contracts` table with columns Key and Value for explicit shared contracts.
+A plan or tasks artifact, when present, references every AC. The checker
+reports cross-feature duplicate bodies and conflicting values as advisories, not blockers by default. Only structural errors in the selected delta block. Use `--strict-overlap` for explicitly coordinated deltas. Historical specs are not authoritative even if their status is stale: inspect actual executable code/configuration and confirm pending intent. The checker does not
+infer semantic equivalence, validate code behavior, or scan classic artifacts
+or noncanonical custom roots. Zero active features means no Shape A coverage.
+For those layouts, use the relevant artifact controls and manual review.
+
+Use the default Shape A workflow for new projects; retain the optional classic
+chain for existing ID/fingerprint-based artifacts. Do not mix formats without
+migration. Both share the research protocol. See
+[composition](../.agents/conventions/composition.md).
+
+Run the source checkout gate with `python3 scripts/check_quality.py`. Installed
+projects use their own test commands and the installed read-only tools. GitHub
+Actions uses the source gate; it becomes a merge requirement only with repository
+branch protection configured. See [benchmark methodology](benchmarking.md) for
+complex executable cases and limitations.

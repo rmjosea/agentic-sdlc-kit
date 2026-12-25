@@ -64,7 +64,7 @@ STOPWORDS = frozenset({
     "son", "sea", "sin", "sus", "nos", "les", "que", "como", "donde", "cuando",
 })
 CODE_EXTENSIONS = frozenset({
-    ".py", ".ts", ".js", ".html", ".json", ".yaml", ".yml", ".proto", ".java", ".go", ".md",
+    ".py", ".ts", ".tsx", ".js", ".jsx", ".html", ".json", ".yaml", ".yml", ".proto", ".java", ".go", ".md",
 })
 IGNORED_DIRS = frozenset({
     ".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build",
@@ -126,10 +126,13 @@ def _discover_vault_dirs(root: Path) -> list[Path]:
             dom = cfg.get("roots", {}).get("domain_context")
             if isinstance(dom, str) and dom.strip():
                 dom_path = root / dom.strip()
-                if dom_path.exists() and not dom_path.is_symlink():
-                    candidates.append(dom_path if dom_path.is_dir() else dom_path.parent)
-        except (OSError, UnicodeError, json.JSONDecodeError):
-            pass
+                if not dom_path.resolve().is_relative_to(root) or dom_path.is_symlink():
+                    raise ValueError("Configured domain context must stay inside the repository.")
+                if not dom_path.is_dir():
+                    raise ValueError("Configured domain context is not a directory.")
+                candidates.append(dom_path)
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError("Cannot read project configuration.") from exc
     default_vault = root / "vault"
     if default_vault.is_dir() and not default_vault.is_symlink():
         if default_vault not in candidates:
@@ -146,10 +149,8 @@ def _verify_cited_paths(root: Path, cited: list[str]) -> tuple[list[str], list[s
             continue
         seen.add(rel)
         direct = root / rel
-        parent_sibling = root.parent / rel
-        if (direct.exists() and not direct.is_symlink()) or (
-            parent_sibling.exists() and not parent_sibling.is_symlink()
-        ):
+        if (direct.resolve().is_relative_to(root) and direct.is_file()
+                and not direct.is_symlink()):
             verified.append(rel)
         else:
             missing.append(rel)
@@ -268,6 +269,8 @@ def _collect_candidate_files(root: Path, scope: str) -> tuple[str, list[Path]]:
         if scope == "vault" or files:
             return "vault", files
 
+    if scope == "vault":
+        raise ValueError("Vault scope requested but no domain context directory exists.")
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         dirnames[:] = sorted(
             d for d in dirnames
@@ -276,6 +279,11 @@ def _collect_candidate_files(root: Path, scope: str) -> tuple[str, list[Path]]:
         for fname in sorted(filenames):
             fpath = Path(dirpath) / fname
             if fpath.suffix.lower() not in CODE_EXTENSIONS:
+                continue
+            relative = fpath.relative_to(root)
+            if fpath.suffix.lower() == ".md" and relative.parts[0] in {
+                "features", "specs", ".work", "vault", "journeys", "personas", "business-context", "architecture"
+            }:
                 continue
             if not fpath.is_symlink() and fpath.is_file():
                 files.append(fpath)
@@ -298,6 +306,8 @@ def search_context(
     if scope not in {"auto", "vault", "code"}:
         raise ValueError("Scope must be one of: auto, vault, code.")
 
+    if type(top_k) is not int or not 1 <= top_k <= 100 or not 0 <= min_score <= 1:
+        raise ValueError("top_k must be 1–100 and min_score between 0 and 1.")
     resolved_scope, candidate_files = _collect_candidate_files(root, scope)
     results: list[dict[str, Any]] = []
     vocab_counter: dict[str, int] = {}
@@ -307,7 +317,7 @@ def search_context(
 
     for fpath in candidate_files:
         try:
-            if fpath.stat().st_size > 2_000_000:
+            if not fpath.resolve().is_relative_to(root) or fpath.stat().st_size > 2_000_000:
                 continue
             text = fpath.read_text(encoding="utf-8", errors="replace")
             rel = fpath.relative_to(root).as_posix()

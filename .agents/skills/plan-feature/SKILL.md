@@ -5,6 +5,10 @@ description: Use when an approved specification (spec, user-story, or user-journ
 
 # plan-feature
 
+Apply the selected-delta integrity checkpoint in `.agents/conventions/composition.md`; code and executed behavior are authoritative for current functionality.
+
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Convert an approved specification into an execution-ready technical plan with zero-invention field-level companions and explicit `target_repos`.
 
 ## When to use
@@ -40,13 +44,13 @@ Before writing, inspect `.agents/project.md`; if it exists, report it as unsuppo
 
 1. Read the approved specification (the Delta contract) and extract the complete **AC list**, constraints, and any user-supplied technical direction.
 2. **Detect `target_repos` and ground in the live codebase with minimal tokens (`.agents/conventions/loading-recipes.md`):**
-   - **Executable code in the base branch is the source of truth.** Never rely on old specifications to infer current behavior, and never read entire directories into context.
-   - **Pass 1 (Context / Vault & Repo Discovery):** Run `python3 .agents/tools/context_search.py --root . --query "<capability>" --scope auto --top-k 5` to identify `target_repos`, existing UI selectors, `verified_code_paths`, and `suggested_refinement_terms`.
-   - **Pass 2 (Code Symbol & Line-Window Discovery):** Run `python3 .agents/tools/context_search.py --root <target-repo> --scope code --query "<refined-term>" --top-k 5`. The tool returns the top 3–5 source files (`score >= 0.7`) **along with their extracted `symbols` (`class`, `def`, `function`, `@Component`, `@Controller` with line numbers `Lxx`) and `matched_lines`**. Read only the 30–50 line window around `Lxx` (`offset` + `limit`) to inspect signatures without burning tokens on full files.
+   - **Follow the code-first rule in `AGENTS.md`.** Inspect actual source, configuration, migrations and relevant tests; never infer current behavior from historical specs.
+   - **Pass 1 (Context / Vault & Repo Discovery):** Run `python3 .agents/tools/context_search.py --root . --query "<capability>" --scope auto --top-k 5` to identify candidate files and selectors, path-existence hints, and refinement terms. Confirm `target_repos` against project configuration and actual checkout boundaries.
+   - **Pass 2 (Code Symbol & Line-Window Discovery):** Run `python3 .agents/tools/context_search.py --root <target-repo> --scope code --query "<refined-term>" --top-k 5`. The tool returns up to 5 ranked candidates, which may have scores below 0.7 **along with their extracted `symbols` (`class`, `def`, `function`, `@Component`, `@Controller` with line numbers `Lxx`) and `matched_lines`**. Start with focused line windows around `Lxx`; inspect additional relevant source and tests as needed to establish behavior.
 3. **Apply Search-First (Adopt -> Extend -> Compose -> Build):**
    - Check whether required utilities, domain services, or UI design-system components already exist in the repository or shared internal libraries so the plan reuses them (**Zero Duplication**).
    - If the user specified a technology/architecture choice, contrast it against the repository's existing stack: adopt it directly if aligned, or flag any conflict/trade-off for step 2.
-   - If a needed capability does **not** exist in the project and was not specified, perform a governed external search (official docs/registries, release published **>= 7 days ago**, **0 known CVEs in OSV.dev**) to prepare 2–3 candidate options for step 2.
+   - If a needed capability does **not** exist in the project and was not specified, apply the adaptive research protocol, checking version-specific official docs, maintenance, license, compatibility and available security advisories to prepare 2–3 candidate options for step 2.
 
 ### 2. Interrogate (close unknowns one question at a time)
 

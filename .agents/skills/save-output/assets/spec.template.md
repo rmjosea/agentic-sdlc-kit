@@ -57,7 +57,7 @@ Fill every {placeholder} and delete these guidance comments before saving.
 ## Criterios de aceptación
 
 <!-- Formato Given/When/Then, cada AC verificable de forma independiente (rubric dim 6). Cubre happy path, casos de error y casos borde. -->
-### {Capacidad o escenario 1}
+### AC-01 — {Capacidad o escenario 1}
 
 ```gherkin
 Scenario: {título del escenario}

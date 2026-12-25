@@ -17,7 +17,7 @@ Reads the Zero-Invention companion files inside ``FEATURES_DIR`` (``api.md``,
 
 The command is 100% read-only and uses only the Python 3 standard library.
 Exit codes:
-- ``0``: all extracted contract items are satisfied in the target repositories.
+- ``0``: no lexical findings; not proof of contract conformance.
 - ``1``: one or more contract items are missing or have naming drift.
 - ``2``: invalid arguments or unreadable paths.
 """
@@ -55,7 +55,7 @@ CODE_EXTENSIONS = frozenset({
 })
 IGNORED_DIRS = frozenset({
     ".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build",
-    ".angular", ".next", "coverage", ".worktrees",
+    ".angular", ".next", "coverage", ".worktrees", ".agents", "tests", "test", "__tests__",
 })
 
 
@@ -112,7 +112,8 @@ def _scan_repos(target_repos: list[Path]) -> list[tuple[str, list[str]]]:
             )
             for fname in sorted(filenames):
                 fpath = Path(dirpath) / fname
-                if fpath.suffix.lower() not in CODE_EXTENSIONS:
+                if (fpath.suffix.lower() not in CODE_EXTENSIONS or fname.startswith("test_")
+                        or ".test." in fname or ".spec." in fname or fname.endswith("_test.go")):
                     continue
                 if fpath.is_symlink() or not fpath.is_file():
                     continue
@@ -130,9 +131,10 @@ def _scan_repos(target_repos: list[Path]) -> list[tuple[str, list[str]]]:
 def _find_token_in_code(
     token: str, indexed_files: list[tuple[str, list[str]]]
 ) -> Optional[str]:
+    pattern = re.compile(r"(?<![\w.-])" + re.escape(token) + r"(?![\w.-])")
     for rel, lines in indexed_files:
         for idx, line in enumerate(lines, start=1):
-            if token in line:
+            if pattern.search(line):
                 return f"{rel}:{idx}"
     return None
 
@@ -142,10 +144,12 @@ def verify_companions(
     feature_dir_rel: str,
     target_repo_Paths: Optional[list[str]] = None,
 ) -> dict[str, Any]:
-    """Verify that code in target repositories matches companion contracts."""
+    """Find lexical hints and potential drift; never certify runtime conformance."""
     root_path = Path(root).resolve()
+    if not root_path.is_dir() or Path(root).is_symlink():
+        raise ValueError("Invalid repository root.")
     fdir = (root_path / feature_dir_rel).resolve()
-    if not fdir.is_dir():
+    if not fdir.is_relative_to(root_path) or not fdir.is_dir():
         raise ValueError(f"Feature directory not found: {feature_dir_rel}")
 
     repos: list[Path] = []
@@ -163,14 +167,26 @@ def verify_companions(
     findings: list[dict[str, str]] = []
 
     for tid in contracts["data_testids"]:
-        loc = _find_token_in_code(tid, indexed_files)
-        if loc is None:
+        found = any(match.group(1) == tid for _, lines in indexed_files
+                    for line in lines for match in DATA_TESTID_RE.finditer(line))
+        if not found:
             findings.append({
                 "kind": "MISSING_DATA_TESTID",
                 "expected": f'data-testid="{tid}"',
                 "observed": "absent in scanned repository files",
                 "location": "N/A",
             })
+
+    for endpoint in contracts["endpoints"]:
+        method, route = endpoint.split(" ", 1)
+        # Lexical hints only: the method/path may be expressed via a decorator
+        # or a literal contract string. Routing behavior requires a real test.
+        method_re = re.compile(r"(?<![\w])" + method + r"(?![\w])", re.IGNORECASE)
+        route_re = re.compile(re.escape(route) + r"(?![\w/.-])")
+        if not any(method_re.search(line) and route_re.search(line)
+                   for _, lines in indexed_files for line in lines):
+            findings.append({"kind": "MISSING_ENDPOINT", "expected": endpoint,
+                             "observed": "no matching method/path on a scanned line", "location": "N/A"})
 
     for field in contracts["fields"]:
         loc = _find_token_in_code(field, indexed_files)
@@ -204,6 +220,7 @@ def verify_companions(
 
     return {
         "valid": len(findings) == 0,
+        "assessment": "lexical hints only; does not establish contract conformance",
         "feature_dir": feature_dir_rel,
         "files_scanned": len(indexed_files),
         "contracts_checked": contracts,
@@ -216,7 +233,7 @@ def _render(report: dict[str, Any], output_format: str) -> str:
         return json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if "error" in report:
         return f"Companion verification error: {report['error']}\n"
-    verdict = "APROBADO (0 contract divergences)" if report["valid"] else "RECHAZADO (contract divergence detected)"
+    verdict = "No lexical findings (not contract approval)" if report["valid"] else "Potential divergence detected"
     lines = [
         f"Zero-Invention Companion Verification: {verdict}",
         f"Feature: {report['feature_dir']} | Scanned code files: {report['files_scanned']}",
@@ -233,8 +250,8 @@ def _help() -> str:
     return (
         "Usage: check_companions.py --root ROOT --feature-dir PATH "
         "[--target-repo PATH ...] [--format human|json]\n"
-        "Deterministically verifies api.md, event.md, data-model.md, and data-testid selectors.\n"
-        "Exit 0=all match, 1=contract drift/missing, 2=invalid arguments.\n"
+        "Advisory lexical scan of api.md, event.md, data-model.md and data-testid selectors.\n"
+        "Exit 0=no lexical findings, 1=potential drift/missing, 2=invalid arguments.\n"
     )
 
 

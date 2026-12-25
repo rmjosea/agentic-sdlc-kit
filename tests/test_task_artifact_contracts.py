@@ -914,8 +914,11 @@ class CatalogAndRobustnessTests(unittest.TestCase):
             task_artifacts.validate_task_graph(changed)
 
     def test_real_id_scan_is_valid_and_history_complete_from_task206_baseline(self) -> None:
+        # The former anchor 576cd93 is absent from the complete published history.
+        # Use the reachable commit that introduced this test and retain an ancestry guard.
         subprocess.run(
-            ["git", "merge-base", "--is-ancestor", "576cd93", "HEAD"],
+            ["git", "merge-base", "--is-ancestor",
+             "667cf081bcbdbfeca10f29f9298b9dcd49129cda", "HEAD"],
             cwd=ROOT, check=True, capture_output=True, text=True)
         completed = subprocess.run(
             ["python3", ".agents/tools/check_artifact_ids.py", "scan",
@@ -924,6 +927,10 @@ class CatalogAndRobustnessTests(unittest.TestCase):
         report = json.loads(completed.stdout)
         self.assertTrue(report["valid"], report["diagnostics"])
         self.assertTrue(report["history"]["complete"], report["diagnostics"])
+        # Independently enumerate every reachable commit, including detached HEAD.
+        expected = subprocess.check_output(
+            ["git", "rev-list", "--all", "HEAD"], cwd=ROOT, text=True)
+        self.assertEqual(report["history"]["commits_scanned"], len(set(expected.splitlines())))
         codes = [item["code"] for item in report["diagnostics"]]
         self.assertNotIn("CURRENT_DOCUMENT_INVALID", codes)
         self.assertNotIn("HISTORY_DOCUMENT_INVALID", codes)

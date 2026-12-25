@@ -5,6 +5,10 @@ description: Use when a definition artifact on disk (spec, user-journey, user-st
 
 # judge-spec
 
+Apply the selected-delta integrity checkpoint in `.agents/conventions/composition.md`; code and executed behavior are authoritative for current functionality.
+
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Clarify, score, and surgically refine an on-disk definition artifact against its type-specific rubric until explicit human approval.
 
 ## When to use

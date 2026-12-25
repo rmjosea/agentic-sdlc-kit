@@ -25,7 +25,7 @@ Coding agents write code fast, but speed without structure creates drift: invent
 
 **Agentic SDLC Kit** solves both problems. It installs directly into your repository as plain files — no external daemon, no SDK lock-in, no third-party dependencies, and zero telemetry — and gives your coding agent (Claude Code, Cursor, GitHub Copilot, Codex, Devin, or any `AGENTS.md`-compatible agent) a practical engineering harness:
 
-- **A concise [`AGENTS.md`](AGENTS.md) L0 contract** (~1k tokens) that every session reads first so the agent thinks before editing, asks one clear question at a time with a recommended option, and never claims work is done without running real checks.
+- **A concise [`AGENTS.md`](AGENTS.md) L0 contract** that compatible sessions use as their entry point so the agent thinks before editing, asks one clear question at a time with a recommended option, and never claims work is done without running real checks.
 - **Twenty available [Agent Skills](https://agentskills.io/), with thirteen in the default profile**, loaded on demand so your context window stays clean.
 - **Right-sized change lanes (XS–XL tallas)** under `.agents/conventions/` and `.agents/skills/`: take the **Lightweight lane** for direct bug fixes and small refactors, or the **Spec lane** when you are building features, changing contracts, or touching risky surfaces.
 - **Dual quality rubrics and 3-Ring Verification**: 6 definition rubrics (`judge-spec`) to validate specs, stories, journeys, plans, and tasks before coding starts, plus 4 stack-specific *juez* rubrics (`python`, `node-ts`, `java`, `frontend`) that audit every code diff.
@@ -39,6 +39,28 @@ Coding agents write code fast, but speed without structure creates drift: invent
 > **Composable gates, not bureaucracy.** You never have to run the full pipeline just to change code. Always use the lightest path that keeps your intent clear, your tests green, and your changes easy to recover.
 
 ---
+
+## Evidence-driven workflow
+
+```mermaid
+flowchart LR
+    A["Intent"] --> B["Inspect existing code"]
+    B --> C{"Material gap?"}
+    C -->|Yes| D["Research and verify"]
+    C -->|No| E["Choose change lane"]
+    D --> E
+    E --> F["Implement and test"]
+    F --> G["Mechanical checks"]
+    G --> H["Review and close"]
+    G -->|Finding| F
+```
+
+| Capability | Contract |
+|---|---|
+| Adaptive research | [One shared protocol](.agents/conventions/research-and-evidence.md): primary sources, contradictory evidence, confidence and explicit limitations. |
+| Cross-spec integrity | `check_specs.py` detects exact duplicate criteria, incompatible explicit contracts and missing AC references in Shape A deltas. Cross-feature overlap is advisory by default; only selected structural gaps block. Code and executed tests establish behavior. |
+| Quality gates | `python3 scripts/check_quality.py` runs source validation, regressions, artifact checks and executable complex reference scenarios. |
+| Agent evaluation | [Reproducible benchmarks](docs/benchmarking.md) separate real model runs from reference fixtures; no unmeasured improvement claims. |
 
 ## Quick start
 
@@ -211,8 +233,8 @@ flowchart LR
 
 ## Core architectural pillars
 
-1. **Code as Source of Truth, Spec as Delta:** Executable code and passing tests in the base branch are the single authority for current system behavior. A specification (`spec`, `user-journey`, `user-story`) defines only the **approved delta** for the current change. Once sealed (`status: implemented`), committed tests carry the living behavioral contract and the specification remains a historical change record.
-2. **Universal Context Discovery (Zero-Lock-in, 3 levels) & Search-First:** Works out of the box with any configured domain context or `vault/` layout (verifying paths against live code), standard repositories via `AGENTS.md` + manifests, and **3-cycle Iterative Retrieval** (stopping as soon as 3–5 files score `>= 0.7`). Enforces **Search-First (`Adopt -> Extend -> Compose -> Build`)** so agents reuse existing utilities and UI design-system components (**Zero Duplication**) before writing new helpers or proposing vetted external packages (`>= 7 days` old, `0 CVEs` in OSV.dev).
+1. **Code as Source of Truth, Spec as Delta:** Code, configuration, migrations and observed execution are the authority for current behavior; tests provide executable evidence. A specification defines only the **approved delta** for the current change, not a parallel model of the system. Historical specs can be stale regardless of status; never use them as a veto without verifying code and current intent.
+2. **Universal Context Discovery (Zero-Lock-in, 3 levels) & Search-First:** Works out of the box with any configured domain context or `vault/` layout (verifying paths against live code), standard repositories via `AGENTS.md` + manifests, and **3-cycle Iterative Retrieval** (stopping as soon as 3–5 files score `>= 0.7`). Enforces **Search-First (`Adopt -> Extend -> Compose -> Build`)** so agents reuse existing utilities and UI design-system components (**Zero Duplication**) before writing new helpers or proposing vetted external packages (using the adaptive research and evidence protocol).
 3. **Zero-Invention Companions & Parallel Front/Back Delivery:** Whenever a technical plan introduces a new persisted model, API endpoint, or event, `plan-feature` defines it field-by-field in `data-model.md`, `api.md`, `event.md`, and `test-plan.md` (including `data-testid` selectors). Because contracts are pinned upfront, Backend and Frontend repository groups execute **in parallel** without blocking or inventing payloads.
 4. **Dual Rubric Gate & 3-Ring Verification:**
    - **6 Artifact Rubrics (`judge-spec`):** `rubric-spec`, `rubric-user-journey`, `rubric-user-story`, `rubric-adr`, `rubric-plan`, `rubric-tasks`.
@@ -380,10 +402,11 @@ python3 .agents/modules/enforcement/check.py --root . --format human
 │   ├── skills/                # 20 portable Agent Skills + templates + artifact & stack juez rubrics
 │   ├── modules/               # Optional governance modules: evidence · enforcement · multi-repo · compliance
 │   └── tools/                 # Deterministic CLI tools:
-│       ├── context_search.py        # 3-cycle Vault & Code symbol/line-window search (0 LLM tokens)
-│       ├── check_companions.py      # Zero-Invention contract (api/event/data-model/data-testid) verifier
-│       ├── ralph-loop.sh            # Clean-context per-task execution loop (--repo, --tasks, [A]/[I]/[*])
-│       ├── metrics_report.py        # Execution telemetry & Pass@1 / ACU benchmark reporter
+│       ├── context_search.py        # Local lexical context discovery and refinement
+│       ├── check_companions.py      # Advisory contract-token scan (not proof of conformance)
+│       ├── check_specs.py           # Shape A exact integrity checks
+│       ├── ralph-loop.sh            # Read-only task schedule preview (--dry-run)
+│       ├── metrics_report.py        # Recorded-attempt telemetry and first-attempt pass rate
 │       ├── fingerprint_artifact.py  # Canonical SHA-256 artifact & REQ/AC fingerprinting
 │       └── check_artifact_ids.py    # Historical & current artifact ID uniqueness scanner
 ├── docs/

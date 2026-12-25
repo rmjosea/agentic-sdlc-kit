@@ -5,6 +5,8 @@ description: Design how accepted product intent should be implemented in an exis
 
 # Plan an Implementation
 
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Convert approved product behavior into a technically coherent design.
 Do not modify production code.
 

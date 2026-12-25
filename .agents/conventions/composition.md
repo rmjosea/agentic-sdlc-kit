@@ -81,3 +81,31 @@ Read the specification's frontmatter `status` and inspect which files exist in `
 - **Specification needs substantial rework during `plan-feature` or `implement`** -> flip specification status back to `needs-work` and re-run `judge-spec` before continuing.
 - **A task fails twice in `implement`** -> circuit breaker triggers: stop without committing or marking `[x]`, emit a structured diagnosis (code, test, task, or plan gap), and resume from a clean context.
 - **Feature-level AC gate fails in `implement`** -> reopen the offending task(s) in `tasks.md` and return to the per-task loop.
+
+## Workflow compatibility
+
+Use the canonical chain above for new Shape A artifacts. The optional classic
+chain (`shape-idea -> write-spec -> plan -> decompose-tasks -> implement -> review`)
+retains its own versioned artifact IDs, fingerprints and graph contracts. Do not
+mix formats without an explicit migration. `review` evaluates implementation;
+`close-spec` notarizes completed Shape A work and is not a substitute for review.
+Both share the same research, security and human-decision protocols; do not
+duplicate those policies inside skills.
+
+
+## Integrity checkpoints
+
+For the selected canonical Shape A delta, use
+`python3 .agents/tools/check_specs.py --root . --feature NNN-slug` when judging,
+planning, implementing or closing. It detects structural gaps in the selected
+artifact and reports textual overlap with other active deltas as advice. Use
+`--strict-overlap` only for an explicitly coordinated set of concurrent changes.
+Never let stale specs override code or block legitimate new behavior by default.
+Verify the actual source, runtime tests, migration and impacted callers; compare
+the selected delta against those observations. Classic artifacts retain their
+ID/fingerprint checks. Unsupported layouts require manual review, not a pass.
+
+For existing Shape A task files containing the legacy unchecked `close-spec`
+tail, move only that explicitly notarial task outside the implementation
+checkboxes as a post-merge action, preserving its traceability and human
+authorization. Never mark it complete to bypass checks.

@@ -54,12 +54,12 @@ Before writing, inspect `.agents/project.md`; if it exists, report it as unsuppo
 ### 3. Tag repo, classify impact, mark runtime, and order for parallel Front/Back work
 
 6. Tag each task with its `repo`, impact class (`accion` | `analisis` | `verificacion`), runtime marker (`[A]` | `[I]` | `[*]`), and `-> AC-n`.
-7. Group tasks by `### {repo}` and order by dependency within each repo (model/schema -> domain/service -> controller/route -> event -> tests). Because cross-repo contracts (`api.md`, `event.md`) are already pinned field-by-field in `plan-feature`, Backend and Frontend repo groups can be executed **in parallel** (e.g., via `implement --repo <repo>`) without waiting on each other; only the final cross-repo integration / E2E verification task carries `after:` dependencies across both repos, followed by the standard tail (`close-spec`). When a feature changes user-visible flows or crosses repos (M/L/XL), include an explicit Feature E2E `verificacion` task (and full-app E2E regression gate when L/XL or shared-surface) lifted from `test-plan.md`.
+7. Group tasks by `### {repo}` and order by dependency within each repo (model/schema -> domain/service -> controller/route -> event -> tests). Because cross-repo contracts (`api.md`, `event.md`) are already pinned field-by-field in `plan-feature`, Backend and Frontend repo groups can be executed **in parallel** (e.g., via `implement --repo <repo>`) without waiting on each other; only the final cross-repo integration / E2E verification task carries `after:` dependencies across both repos, followed by the post-merge closure action (`close-spec`, not an implementation task). When a feature changes user-visible flows or crosses repos (M/L/XL), include an explicit Feature E2E `verificacion` task (and full-app E2E regression gate when L/XL or shared-surface) lifted from `test-plan.md`.
 
 ### 4. Write and validate against `rubric-tasks`
 
 8. Write `features/{NNN}-{slug}/tasks.md` using [assets/tasks.template.md](assets/tasks.template.md), including the bidirectional `## Trazabilidad (AC / NFR -> tarea)` table and `## Dependencias` graph.
-9. Verify against `.agents/skills/judge-spec/rubric-tasks.md` (every AC -> >=1 task; every task -> AC/NFR/tail + Source + observable Verify). Recommend `implement` as the next step.
+9. Verify against `.agents/skills/judge-spec/rubric-tasks.md` (every AC -> >=1 task; every task -> AC/NFR + Source + observable Verify). Recommend `implement` as the next step.
 
 ## Anti-patterns
 

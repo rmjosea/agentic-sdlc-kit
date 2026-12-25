@@ -5,6 +5,8 @@ description: Develop an early software or product idea through a rigorous, one-q
 
 # Shape an Idea
 
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Turn an initial idea into a shared, approved understanding. Remain
 conversational and do not create or edit files.
 

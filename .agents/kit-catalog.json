@@ -67,6 +67,7 @@
     ".agents/conventions/naming-and-language.md",
     ".agents/conventions/output-splitting.md",
     ".agents/conventions/progressive-disclosure.md",
+    ".agents/conventions/research-and-evidence.md",
     ".agents/conventions/runtimes.md",
     ".agents/conventions/security.md",
     ".agents/conventions/skill-schema.md",
@@ -78,9 +79,12 @@
     ".agents/schemas/markdown-document.schema.json",
     ".agents/tools/check_artifact_ids.py",
     ".agents/tools/check_companions.py",
+    ".agents/tools/check_specs.py",
     ".agents/tools/context_search.py",
     ".agents/tools/fingerprint_artifact.py",
+    ".agents/tools/markdown_lines.py",
     ".agents/tools/metrics_report.py",
+    ".agents/tools/task_schedule.py",
     ".agents/tools/ralph-loop.sh"
   ],
   "profiles": {

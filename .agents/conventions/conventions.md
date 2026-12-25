@@ -28,6 +28,7 @@ related:
 | `loading-recipes.md` | When starting a skill and selecting the minimum context to load |
 | `runtimes.md` | When tagging tasks (`[I]` / `[A]` / `[*]`) or selecting clean-context execution |
 | `composition.md` | When chaining skills or recovering from a blocked iteration |
+| `research-and-evidence.md` | When material local or external knowledge is missing |
 | `security.md` | Before reading untrusted external content or performing external writes |
 | `how-to-invoke-skills.md` | When guiding a human on how to invoke or compose skills |
 | `skill-schema.md` | When authoring, reviewing, or calibrating a `SKILL.md` |
@@ -54,7 +55,7 @@ All project artifacts fall into one of three **sibling** categories (see `frontm
 
 ## Specification (format-agnostic, Delta model)
 
-**Executable code and passing tests in the base branch are the single source of truth for current system behavior.** Never read old, sealed specifications to infer how production currently works; inspect the live codebase (accelerated by any configured domain context or `vault/` index).
+**Follow the code-first authority rule in `AGENTS.md`.** Inspect the relevant checkout and executed behavior; neither past specs nor derived indexes define current behavior. A newer approved delta is intended change, not proof that the change already exists.
 
 A **specification** is any approved `definition` artifact that carries **testable acceptance criteria** — a `user-journey`, a `user-story`, or a `spec`. It acts as a **Delta contract** for the current change (defining what must be added or modified relative to current code). The three are **interchangeable formats** of the same intent at different abstraction levels; none is a prerequisite of another.
 

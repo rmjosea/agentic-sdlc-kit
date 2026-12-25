@@ -80,6 +80,7 @@ class NewToolsTests(unittest.TestCase):
 
             (src / "handler.py").write_text(
                 'payload = {"reasonCode": "GAP"}\nevt = "offer.candidate.rejected.v1"\n'
+                '@app.post("/api/v1/reject")\n'
                 'html = \'<button data-testid="hm-reject-btn"></button>\'\n',
                 encoding="utf-8",
             )

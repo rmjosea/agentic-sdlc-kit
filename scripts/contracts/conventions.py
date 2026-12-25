@@ -39,6 +39,7 @@ EXPECTED_CONVENTIONS = {
     "naming-and-language.md",
     "output-splitting.md",
     "progressive-disclosure.md",
+    "research-and-evidence.md",
     "runtimes.md",
     "security.md",
     "skill-schema.md",

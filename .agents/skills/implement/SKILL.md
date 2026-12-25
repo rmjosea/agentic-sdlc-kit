@@ -5,14 +5,18 @@ description: Use when building a change from a reviewed tasks.md or a confirmed 
 
 # implement
 
+Apply the selected-delta integrity checkpoint in `.agents/conventions/composition.md`; code and executed behavior are authoritative for current functionality.
+
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Execute one bounded task or Lightweight-lane change at a time in a clean context. `implement` **owns validation** at both the task level (test-first + per-stack juez rubric) and the feature level (full regression + AC gate).
 
 ## Select and bound
 
 1. Read `AGENTS.md`, the selected `features/{NNN}-{slug}/tasks.md`, `plan.md`, and co-located companions (`data-model.md`, `api.md`, `event.md`, `test-plan.md`), or confirm Lightweight-lane conditions (`.agents/conventions/change-lanes.md` XS/S) and state `Intent`, `Change`, and `Verification` inline.
-2. **Select scope and execution mode (Interactive vs. Clean-Context `ralph-loop.sh`):**
+2. **Select scope and execution mode (interactive or approved clean-context runtime):**
    - Support filtering `tasks.md` by repository (`--repo <repo-id>`), by specific task IDs (`--tasks T01,T02`), or by autonomous modality (`--only-autonomous`, running `[A]` tasks and pausing before `[I]` tasks).
-   - When multiple unchecked `[ ]` tasks are in scope and execution mode was not specified, ask the user once (per `AGENTS.md` human decision protocol) whether to **(A — Recommended for `[A]`/`[*]` batches)** run via `bash .agents/tools/ralph-loop.sh <tasks.md> [--repo <id>] [--tasks T01,T02]` (one fresh session per task, 0 `.env` iterations) or **(B)** execute the next ready task interactively in the current session.
+   - When multiple unchecked `[ ]` tasks are in scope, use `bash .agents/tools/ralph-loop.sh <tasks.md> --dry-run` to preview selection. The helper is preview-only: it neither starts agents nor verifies completion. Ask the human whether to run the next ready task interactively or use an independently validated, authorized clean-context runtime if available. Preserve normal sandbox and approval controls.
    - Within a repository, execute tasks **sequentially** on a standard Git branch (`git-conventions`); `git worktree` is optional and needed only when running concurrent autonomous agents on the same local checkout. Across independent repositories, groups may run in parallel because contracts are pinned in `api.md` / `event.md`.
 3. Respect the review queue and WIP capacity (maximum one active task per context when unconfigured). Do not start blocked tasks (`## Bloqueadas`).
 4. Load the target repository's `AGENTS.md` (or configured domain context / `vault/` of any layout + cited golden-example file in the live codebase) and the matching stack juez rubric from `rubrics/`:
@@ -37,7 +41,7 @@ Exploration is read-only. Implementation mutates only the assigned outcome. Vali
 4. **Run test + lint/build (green)**: execute the task's test and the repo's linter/typecheck/build in short feedback loops (0 new errors relative to baseline). Read [references/debugging.md](references/debugging.md) when a failure is non-obvious.
 5. **Audit the diff, verify companions (`check_companions.py`), and run the Juez rubric**:
    - Inspect the real `git diff`, then make a **separate pass over test changes only** (`git diff -- <test paths>`): any deleted, skipped, or weakened assertion, or mocking of the unit under test, is an automatic **RECHAZADO**.
-   - When Zero-Invention companions exist (`api.md`, `event.md`, `data-model.md`), run `python3 .agents/tools/check_companions.py --root . --feature-dir features/{NNN}-{slug}` to deterministically verify field names, endpoints, events, and `data-testid` selectors before scoring.
+   - When Zero-Invention companions exist (`api.md`, `event.md`, `data-model.md`), run `python3 .agents/tools/check_companions.py --root . --feature-dir features/{NNN}-{slug}` to collect advisory lexical hints about field names, endpoints, events, and `data-testid` selectors. Inspect findings; prove contract conformance with scoped executable tests before scoring. A clean lexical scan is not an approval.
    - Score the diff against the active stack's rubric (`rubrics/{stack}.md`).
    - **APROBADO** -> commit following `.agents/skills/git-conventions/SKILL.md` (referencing the task ID `T0x`), flip the task checkbox to `[x]` in `tasks.md` (or record exact `Result` and mark `done`), and move to the next task in a clean context.
    - **RECHAZADO** -> iterate with concrete file:line failure evidence; never check off a failed or rejected task.
@@ -58,4 +62,4 @@ When every task in `tasks.md` is `[x]` (or `done`):
 2. **Ring 3 (Full-App E2E Regression Gate for L/XL or shared surfaces):** When the feature is tier `L`/`XL` or modifies shared cross-cutting flows (auth, navigation, core search/checkout/apply, shared UI library), require the application-wide E2E regression suite to pass before closure.
 3. **AC gate**: verify that every specification AC maps to passing observed evidence from `test-plan.md`. If any AC lacks passing evidence, **reopen** the offending task(s) in `tasks.md` and return to the per-task loop.
 4. Run the **feature-level juez** over the combined diff and write the verdict + AC->evidence map to `features/{NNN}-{slug}/implementation-report.md` (or `<work-root>/<feature>/handoff.md` using [assets/handoff.template.md](assets/handoff.template.md) if stopping mid-flight).
-5. Recommend `close-spec` (notary) to seal the specification (`status: implemented`), leaving the committed tests as the permanent source of truth in the codebase.
+5. Recommend `close-spec` (notary) to seal the specification (`status: implemented`), leaving the specification as a historical delta and the code with its executed regression tests as behavioral evidence.

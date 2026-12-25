@@ -5,6 +5,8 @@ description: Use when unstructured input (idea, brain dump, doc, transcript, res
 
 # drill-docs
 
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Extract structure from unstructured input through a focused, one-question-at-a-time conversation before any file is written.
 
 ## When to use
@@ -43,7 +45,7 @@ Extract structure from unstructured input through a focused, one-question-at-a-t
 ### 1. Classify the input, lane, and existing context
 
 1. Identify what was provided (idea, brain dump, transcript, research notes) and check `.agents/conventions/change-lanes.md` (30-second test). If the request is XS/S with no new interface, behaviour change, or sensitive surface, recommend the Lightweight lane immediately.
-2. **Brownfield L1 context check (when modifying or extending an existing product):** Executable code is the source of truth for current behavior. Run a single, low-token pass of `python3 .agents/tools/context_search.py --root . --query "<keyword>" --scope auto --top-k 5` (per `.agents/conventions/loading-recipes.md`) to see existing capabilities, UI selectors, and verified code paths in `<50 ms` without reading full source files. Use those findings only to surface contradictions and recommend reusing existing flows in your questions — never copy code into the functional draft.
+2. **Brownfield L1 context check (when modifying or extending an existing product):** Executable code is the source of truth for current behavior. Run a single, low-token pass of `python3 .agents/tools/context_search.py --root . --query "<keyword>" --scope auto --top-k 5` (per `.agents/conventions/loading-recipes.md`) to see existing capabilities, UI selectors, and verified code paths without reading full source files. Use those findings only to surface contradictions and recommend reusing existing flows in your questions — never copy code into the functional draft.
 3. Detect which target dimensions are already present versus missing.
 
 ### 2. Drill the dimensions (iterative Q&A, one question at a time)
