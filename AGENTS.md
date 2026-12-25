@@ -8,6 +8,7 @@ least process that still produces reliable results.
 ## Core behavior
 
 - Think before editing: inspect relevant code, trace dependencies, and form an explicit mental model first.
+- Resolve material knowledge gaps using `.agents/conventions/research-and-evidence.md` before asking or recommending; never invent evidence.
 - Surface material assumptions; never silently decide an ambiguous requirement.
 - Surgical simplicity: prefer the simplest solution meeting accepted need; avoid speculative extensibility.
 - Minimal diff: make surgical changes; do not refactor unrelated code. Find root causes, not workarounds.
@@ -91,7 +92,7 @@ Implementation: plan-feature -> breakdown-tasks -> implement -> close-spec -> im
 - `plan-feature` (or `plan`): Explore -> Interrogate -> Plan -> Verify; record `target_repos` and field-level zero-invention companions (`data-model.md`, `api.md`, `event.md`, `test-plan.md`).
 - `breakdown-tasks` (or `decompose-tasks`): turn a reviewed plan into atomic `T01..Tn` tasks grouped by `repo` with impact (`accion`/`analisis`/`verificacion`) and runtime (`[A]`/`[I]`/`[*]`) markers.
 - `implement`: cold-start per-task gen-eval loop (test-first red -> minimal code -> green -> audit test diff -> stack juez rubric `rubrics/{stack}.md` -> `APROBADO` commit + `[x]`), plus feature-level regression and AC gate.
-- `close-spec` (or `review`): notary closure once all tasks are `[x]` and merged, verifying AC coverage and diff sync before flipping `status: implemented`.
+- `review`: independent implementation assessment when required; `close-spec`: Shape A notary closure only after tasks are `[x]` and merged, verifying AC coverage and diff sync. See `.agents/conventions/composition.md` for the distinct classic workflow.
 - `create-skill` and `agents-creator`: author or improve portable skills and repository `AGENTS.md` files.
 
 `git-conventions`, `setup`, `ask-kit`, and `contribute` are default utility examples; `estimate-effort` and `domain-model` are optional.
@@ -104,13 +105,12 @@ These examples are not the full installed-capability or profile inventory.
 
 ## Artifact boundaries
 
-- **Code as Source of Truth, Spec as Delta:** Executable code and passing tests in the base branch are the single source of truth for current system behavior; domain context (`roots.domain_context`, `vault/`, or `AGENTS.md`) is a derived index of that code, never an authority above it. Specifications (`spec`, `user-journey`, `user-story`) define the approved delta (**what** must change and why); plans define **how**; tasks define **in what order**. Once a specification is implemented and sealed (`status: implemented`), committed tests carry the living behavioral contract and the specification remains a historical change record.
+- **Code as Source of Truth, Spec as Delta:** The executable code, configuration, migrations and observed runtime behavior in the relevant checkout are the source of truth for current system behavior; executed tests provide evidence and guard behavior, not an independent competing source of truth; domain context (`roots.domain_context`, `vault/`, or `AGENTS.md`) is a derived index of that code, never an authority above it. Specifications (`spec`, `user-journey`, `user-story`) define the approved delta (**what** must change and why); plans define **how**; tasks define **in what order**. Once a specification is delivered, it is a historical change record, even if its status was never updated. Do not repair code to match stale prose; reconcile current intent against observed behavior and use only the selected accepted delta to authorize new behavior. Other pending deltas are coordination signals, not proof or vetoes. Do not rewrite an approved requirement simply to excuse a failing implementation.
 - By default, feature artifacts co-locate in `features/{NNN}-{slug}/` (`spec.md`, `plan.md`, companions, `tasks.md`, `implementation-report.md`) using Shape A frontmatter (`type`, `status`, `updated: YYYY-MM-DD`; see `.agents/conventions/frontmatter-schema.md`).
 - If `.agents/project.md` exists, it is unsupported legacy input: stop before parsing configuration or writing any file. Never convert or overwrite it.
 - If `.agents/project.json` exists and an artifact consumer needs it, validate it with `.agents/skills/setup/assets/project.schema.json` and apply `.agents/skills/setup/references/project-config.md`. An invalid configuration blocks that operation; stop rather than guessing a root.
 - In recognized configuration, `roots.specs` is authoritative for `write-spec`; `roots.work` is authoritative for planning, task graphs, implementation handoffs, and other work artifacts. With neither project configuration file, `features/{NNN}-{slug}/` (or `specs/` and `.work/` for classic v2 artifacts) is used.
 - Shape A definition states are `draft -> review -> needs-work -> approved -> implemented -> archived | superseded` (classic v2 specs also support `draft`, `approved`, optional `planned`, `implemented`, and `verified`). Advance states only when the required evidence and human confirmation exist.
-- Code, tests, and executable checks are the final source of implementation truth; prose does not override observed behavior.
 
 ## Provenance
 

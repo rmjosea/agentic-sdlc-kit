@@ -5,6 +5,8 @@ description: Use when implementation has merged in the target repo(s) and all ta
 
 # close-spec
 
+Apply the selected-delta integrity checkpoint in `.agents/conventions/composition.md`; code and executed behavior are authoritative for current functionality.
+
 Seal an implemented specification as a **notary** once all tasks in `tasks.md` are checked off and merged. `close-spec` verifies the paper trail and sync state; it does not re-run tests (validation is owned by `implement`).
 
 ## When to use

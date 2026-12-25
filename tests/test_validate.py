@@ -910,6 +910,7 @@ class DocumentationConsistencyTests(unittest.TestCase):
             shutil.copy2(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "docs", self.root / "docs")
         shutil.copytree(ROOT / "tests", self.root / "tests")
+        shutil.copytree(ROOT / ".agents" / "conventions", self.root / ".agents" / "conventions")
         reference = self.root / ".agents" / "skills" / "setup" / "references"
         reference.mkdir(parents=True)
         shutil.copy2(
@@ -3089,7 +3090,7 @@ class SOAHarnessEvolutionTests(unittest.TestCase):
         )
 
         self.assertEqual(validate_conventions_and_rubrics(ROOT), [])
-        self.assertEqual(len(EXPECTED_CONVENTIONS), 13)
+        self.assertEqual(len(EXPECTED_CONVENTIONS), 14)
         self.assertEqual(len(EXPECTED_JUDGE_RUBRICS), 6)
         self.assertEqual(len(EXPECTED_JUEZ_RUBRICS), 4)
         self.assertEqual(

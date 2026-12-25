@@ -38,9 +38,9 @@ Fill every {placeholder} and delete these guidance comments before saving.
 
 - [ ] **T{n}** — {Do} — **BLOCKED**: {pregunta} — owner: {@handle}
 
-## Cola estándar
+## Cierre posterior (no es una tarea de implementación)
 
-- [ ] **T{n}** — Cerrar la spec: verificar todas las tareas `[x]` + cobertura AC y registrar handoff · verificacion · [I] (`close-spec`)
+Tras verificar todas las tareas y fusionar el cambio, invocar `close-spec` con autorización humana y evidencias de cobertura.
 
 ## Trazabilidad (AC / NFR -> tarea)
 

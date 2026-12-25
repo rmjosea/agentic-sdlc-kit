@@ -5,6 +5,10 @@ description: Review a completed or in-progress change against authoritative inte
 
 # Review an Implementation
 
+Review the selected accepted delta against the actual code and executed tests; historical specifications are context, not authority for current behavior.
+
+For material knowledge gaps, load `.agents/conventions/research-and-evidence.md`; resolve technical facts before asking for human intent, and record uncertainty and evidence.
+
 Review is non-mutating unless the user separately authorizes fixes. Inspect the
 change itself; never treat the implementer's summary as evidence.
 

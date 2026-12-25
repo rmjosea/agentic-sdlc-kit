@@ -12,22 +12,26 @@ related:
 > [!info] When to load
 > Load when starting a skill and deciding which files to pull into context. Prerequisites: `AGENTS.md`.
 
-## Universal context discovery (Zero-Lock-in, 3 levels)
+## Universal context discovery (Zero-Lock-in, 3 levels via `context_search.py`)
 
-The kit never requires a specific `vault/` folder layout. Resolve codebase context in this order:
+The kit never requires a specific `vault/` folder layout. Use `.agents/tools/context_search.py` for local lexical discovery across focused vault summaries and source code. Scores are heuristic, not confidence estimates; a path reported as verified only means a file exists within the selected root. Do not send sensitive search output externally:
 
-| Level | When used | What to read |
+```bash
+python3 .agents/tools/context_search.py --root . --query "<term1>" --query "<term2>" --scope auto --top-k 5
+```
+
+| Level | When used | What to run / read |
 |---|---|---|
-| **1. Configured context or `vault/` (any layout)** | When `roots.domain_context` is set in `.agents/project.json` or a `vault/` directory exists (whether organized as `vault/20-Repos/`, `vault/repositorios/`, `vault/componentes/`, or flat Markdown) | Query matching repo/component/architecture summaries first to narrow scope, then **verify cited file paths against the live codebase** (code is the source of truth if the index is stale). |
-| **2. Standard repository (no `vault/`)** | Default for any repository without a separate knowledge vault | Read the target repository's `AGENTS.md`, package/build manifests (`package.json`, `pyproject.toml`, `pom.xml`, `go.mod`), and focused module/test files. |
-| **3. Iterative Retrieval (max 3 cycles)** | Whenever `drill-docs`, `plan-feature`, or `implement` needs to locate existing behavior or components across a codebase | **Cycle 1 (Dispatch):** Search broad domain/feature keywords.<br>**Cycle 2 (Evaluate & Refine):** Score candidates (`0.0–1.0`), learn the repository's actual naming/terminology, drop `<0.2` noise, and query missing gaps.<br>**Cycle 3 (Stop at Good Enough):** Stop as soon as **3–5 high-relevance (`>= 0.7`) files** are identified. Never dump whole directories into context. |
+| **1. Configured context or `vault/` (any layout)** | When `roots.domain_context` is set in `.agents/project.json` or a `vault/` directory exists (`--scope auto` or `--scope vault`) | Run `context_search.py` to get up to 5 ranked candidate cards (prioritize `score >= 0.7` when present), their `selectors`, `wikilinks`, and `verified_code_paths` (existence checked within the selected repository; content and behavior still require inspection). |
+| **2. Standard repository (no `vault/` or `--scope code`)** | Default for any repository without a vault, or Pass 2 inside `plan-feature` | Run `context_search.py --scope code` to get up to 5 ranked candidate source files **plus their extracted `symbols` (`class`, `def`, `function`, `@Component`, `@Controller` with exact line numbers `Lxx`) and `matched_lines`**. Start with focused line windows around `Lxx`; read additional relevant context if necessary to establish the behavior. |
+| **3. Iterative Retrieval (max 3 cycles)** | Whenever `drill-docs`, `plan-feature`, or `implement` needs to locate existing behavior or components | **Cycle 1 (Dispatch):** Run `context_search.py` with broad domain keywords.<br>**Cycle 2 (Evaluate & Refine):** If `stop_condition_met` is `False` (`< 3` files with `score >= 0.7`), re-run `context_search.py` using its `suggested_refinement_terms` (actual codebase vocabulary).<br>**Cycle 3 (Surgical Read):** Inspect the relevant line windows; when uncertain, broaden focused retrieval or report the gap. |
 
 ## Search-First rule (Adopt -> Extend -> Compose -> Build)
 
 Before proposing or writing any new utility, helper, service, or UI component:
 
 1. **Repo & internal catalog first:** Check whether the repository or its installed internal libraries/design system already provide the function or component. Reuse it (**Zero Duplication**).
-2. **Governed external search (only if missing internally):** When a capability does not exist in the codebase, search official registries/docs, require a release published **>= 7 days ago** with **0 known vulnerabilities (OSV.dev)**, and present 2–3 options with **1 Recommended** (triggering an ADR if costly to reverse).
+2. **Governed external search (only if missing internally):** When a capability does not exist in the codebase, apply `research-and-evidence.md` for current version, maintenance, provenance, compatibility and available security evidence (for example OSV.dev advisories, not proof of absence); present justified options and a recommendation when a human decision is needed.
 
 ## Reading a big file
 
